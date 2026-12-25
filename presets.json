@@ -1,0 +1,260 @@
+{
+  "keys": [
+    "context.personality",
+    "context.serious_mode",
+    "context.follow_persona",
+    "context.transcript_lines",
+    "context.digest_count",
+    "context.budget_tokens",
+    "context.thinking",
+    "context.search_level",
+    "context.search_cache",
+    "context.stay_seconds",
+    "context.drop_repeat",
+    "context.split_lines",
+    "context.quote_reply",
+    "context.split_max",
+    "context.strip_period",
+    "context.strip_emoji",
+    "context.vary_hint",
+    "context.spice_rate",
+    "air.called_only",
+    "air.talkativeness",
+    "air.cooldown",
+    "air.followup_window",
+    "air.repeat_prob",
+    "air.react_prob",
+    "air.question_wait",
+    "air.question_prob",
+    "memory.batch",
+    "memory.private_batch",
+    "memory.idle_minutes",
+    "memory.min_interval_min",
+    "sticker.gap",
+    "sticker.auto_rate",
+    "voice.self_decide",
+    "voice.max_len",
+    "voice.gap",
+    "poke.reply_prob",
+    "poke.back_prob",
+    "cache.enabled",
+    "cache.sort_prompt",
+    "memory.card_limit",
+    "memory.group_limit",
+    "memory.style_limit",
+    "air.owner_bonus",
+    "air.max_per_hour",
+    "context.group_merge_wait",
+    "context.reply_length",
+    "context.unasked_advice",
+    "context.ask_back"
+  ],
+  "items": [
+    {
+      "id": "cost-min",
+      "name": "精打细算",
+      "builtin": true,
+      "values": {
+        "context.transcript_lines": 3,
+        "context.digest_count": 0,
+        "context.budget_tokens": 1000,
+        "context.thinking": "最低",
+        "context.stay_seconds": 0,
+        "air.talkativeness": 0.05,
+        "air.cooldown": 180,
+        "air.followup_window": 0,
+        "air.question_prob": 0,
+        "memory.batch": 180,
+        "memory.private_batch": 80,
+        "memory.min_interval_min": 75,
+        "poke.reply_prob": 0
+      }
+    },
+    {
+      "id": "cost-low",
+      "name": "细水长流",
+      "builtin": true,
+      "values": {
+        "context.transcript_lines": 8,
+        "context.digest_count": 1,
+        "context.budget_tokens": 3000,
+        "context.thinking": "最低",
+        "context.stay_seconds": 40,
+        "air.talkativeness": 0.4,
+        "air.cooldown": 80,
+        "air.followup_window": 45,
+        "air.question_prob": 0.15,
+        "memory.batch": 100,
+        "memory.private_batch": 45,
+        "memory.min_interval_min": 40,
+        "poke.reply_prob": 0.2
+      }
+    },
+    {
+      "id": "cost-mid",
+      "name": "量入为出",
+      "builtin": true,
+      "values": {
+        "context.transcript_lines": 15,
+        "context.digest_count": 2,
+        "context.budget_tokens": 5000,
+        "context.thinking": "最低",
+        "context.stay_seconds": 120,
+        "air.talkativeness": 1,
+        "air.cooldown": 25,
+        "air.followup_window": 120,
+        "air.question_prob": 0.5,
+        "memory.batch": 60,
+        "memory.private_batch": 24,
+        "memory.min_interval_min": 20,
+        "poke.reply_prob": 0.6
+      }
+    },
+    {
+      "id": "cost-high",
+      "name": "财大气粗",
+      "builtin": true,
+      "values": {
+        "context.transcript_lines": 24,
+        "context.digest_count": 3,
+        "context.budget_tokens": 10000,
+        "context.thinking": "最低",
+        "context.stay_seconds": 180,
+        "air.talkativeness": 1.35,
+        "air.cooldown": 18,
+        "air.followup_window": 150,
+        "air.question_prob": 0.65,
+        "memory.batch": 45,
+        "memory.private_batch": 20,
+        "memory.min_interval_min": 15,
+        "poke.reply_prob": 0.75
+      }
+    },
+    {
+      "id": "cost-max",
+      "name": "挥金如土",
+      "builtin": true,
+      "values": {
+        "context.transcript_lines": 36,
+        "context.digest_count": 4,
+        "context.budget_tokens": 30000,
+        "context.thinking": "最低",
+        "context.stay_seconds": 240,
+        "air.talkativeness": 1.8,
+        "air.cooldown": 12,
+        "air.followup_window": 210,
+        "air.question_prob": 0.8,
+        "memory.batch": 32,
+        "memory.private_batch": 16,
+        "memory.min_interval_min": 10,
+        "poke.reply_prob": 0.9
+      }
+    },
+    {
+      "id": "quiet-only",
+      "name": "仅被呼叫时回复",
+      "builtin": true,
+      "values": {
+        "air.called_only": true
+      }
+    },
+    {
+      "id": "style-cool",
+      "name": "高冷型",
+      "builtin": true,
+      "values": {
+        "context.personality": "轻微吐槽",
+        "sticker.auto_rate": 0.05,
+        "air.repeat_prob": 0.02,
+        "air.question_prob": 0.1,
+        "air.talkativeness": 0.35,
+        "context.split_lines": false,
+        "context.strip_emoji": true,
+        "air.react_prob": 0.02
+      }
+    },
+    {
+      "id": "style-bright",
+      "name": "活泼型",
+      "builtin": true,
+      "values": {
+        "context.personality": "正常互损",
+        "sticker.auto_rate": 0.52,
+        "air.repeat_prob": 0.55,
+        "air.question_prob": 0.65,
+        "air.talkativeness": 1.5,
+        "context.split_lines": true,
+        "context.strip_emoji": false,
+        "air.react_prob": 0.25
+      }
+    },
+    {
+      "id": "style-friend",
+      "name": "损友型",
+      "builtin": true,
+      "values": {
+        "context.personality": "嘴毒",
+        "sticker.auto_rate": 0.4,
+        "air.repeat_prob": 0.35,
+        "air.question_prob": 0.48,
+        "air.talkativeness": 1.2,
+        "context.split_lines": true,
+        "air.react_prob": 0.2
+      }
+    },
+    {
+      "id": "style-warm",
+      "name": "温柔型",
+      "builtin": true,
+      "values": {
+        "context.personality": "温和",
+        "sticker.auto_rate": 0.2,
+        "air.repeat_prob": 0.06,
+        "air.question_prob": 0.45,
+        "air.talkativeness": 0.85,
+        "context.strip_emoji": false,
+        "air.react_prob": 0.08
+      }
+    },
+    {
+      "id": "style-quiet",
+      "name": "潜水型",
+      "builtin": true,
+      "values": {
+        "context.personality": "沿用原人设",
+        "sticker.auto_rate": 0,
+        "air.repeat_prob": 0,
+        "air.question_prob": 0,
+        "air.talkativeness": 0,
+        "air.react_prob": 0,
+        "poke.reply_prob": 0,
+        "poke.back_prob": 0,
+        "voice.self_decide": false,
+        "context.stay_seconds": 0,
+        "air.followup_window": 0
+      }
+    },
+    {
+      "id": "style-save",
+      "name": "省钱型",
+      "builtin": true,
+      "values": {
+        "context.budget_tokens": 1000,
+        "context.personality": "沿用原人设",
+        "sticker.auto_rate": 0.05,
+        "air.repeat_prob": 0,
+        "air.question_prob": 0.08,
+        "air.talkativeness": 0.25,
+        "context.transcript_lines": 8,
+        "context.digest_count": 1,
+        "memory.batch": 100,
+        "memory.private_batch": 45,
+        "memory.min_interval_min": 40,
+        "air.react_prob": 0.02,
+        "voice.self_decide": false,
+        "context.split_lines": false,
+        "cache.enabled": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1642 @@
+{
+  "modules": {
+    "type": "object",
+    "description": "六个模块开关（重载后生效）",
+    "items": {
+      "chat": {
+        "type": "bool",
+        "description": "聊天",
+        "default": true,
+        "hint": "关闭后仍能管理记忆。AstrBot 自带回复和其他插件仍可能响应。"
+      },
+      "route": {
+        "type": "bool",
+        "description": "模型分流",
+        "default": true,
+        "hint": "关闭后不再切换模型，群聊和私聊名单仍然生效。"
+      },
+      "cache": {
+        "type": "bool",
+        "description": "提示词缓存",
+        "default": true
+      },
+      "paint": {
+        "type": "bool",
+        "description": "画图",
+        "default": true
+      },
+      "fun": {
+        "type": "bool",
+        "description": "娱乐",
+        "default": true
+      },
+      "qzone": {
+        "type": "bool",
+        "description": "空间说说",
+        "default": true
+      }
+    }
+  },
+  "basic": {
+    "type": "object",
+    "description": "聊天基础设置",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "启用聊天功能",
+        "default": true,
+        "hint": "关掉后不再聊天和记忆。要停用整个聊天模块，可在控制台的「状态」页关闭聊天模块。"
+      },
+      "groups": {
+        "type": "list",
+        "description": "生效的群号",
+        "default": [],
+        "hint": "留空表示机器人所在的所有群都生效。建议填上你的群号，只在自己群里开。"
+      },
+      "private_enabled": {
+        "type": "bool",
+        "description": "私聊也启用记忆",
+        "default": true,
+        "hint": "关掉后私聊不记录、不带记忆，回复完全交给 AstrBot。"
+      },
+      "owner_qq": {
+        "type": "string",
+        "description": "主人的 QQ 号",
+        "default": "",
+        "hint": "该账号可使用聊天管理指令。娱乐和空间各有自己的主人设置，分流、缓存及画图仍由 AstrBot 管理员负责。"
+      },
+      "bot_names": {
+        "type": "list",
+        "description": "机器人的名字和外号",
+        "default": [],
+        "hint": "群友没 @ 但提到这些名字时，机器人会接话，群友给⟨她⟩起的外号也可以加进来。留空就用⟨她⟩的 QQ 昵称。第一个名字会用在控制台、日报和歌曲文件名里。"
+      },
+      "pronoun": {
+        "type": "string",
+        "description": "怎么称呼机器人",
+        "default": "跟随人设",
+        "options": [
+          "跟随人设",
+          "她",
+          "他",
+          "TA"
+        ],
+        "hint": "控制台、提示和后台整理记忆时用的称呼。「跟随人设」会看默认人格里写的是男生还是女生，没写就用 TA。聊天时说话的口吻只看人设，不受这一项影响。"
+      },
+      "model_judge": {
+        "type": "bool",
+        "description": "读人设交给模型",
+        "default": true,
+        "hint": "人设里写的名字、性别、年纪、是不是人，靠规则认容易认错，换个写法就认不出。打开后每份人设让模型读一遍记下来，改了再读，平时不调用；模型没读出来的那几样照规则认。关掉就全按规则。用的是「模型」页里「判断」那条线路。"
+      },
+      "name_judge": {
+        "type": "bool",
+        "description": "是不是在叫⟨她⟩，拿不准的交给模型",
+        "default": true,
+        "hint": "群友的话里碰巧带上⟨她⟩的名字、规则又拿不准的（叫老周的遇上「老周末了还加班」），让模型看上下文决定。「判断」线路单独选了模型时先问它，没单独选就交给聊天模型自己决定回不回。一个群一小时最多问六回，超过后按规则算。关掉就全按规则。"
+      },
+      "restore_judge": {
+        "type": "bool",
+        "description": "恢复主动联系交给模型（有风险）",
+        "default": false,
+        "hint": "对方说过别主动找他之后，平时要他亲口说「可以主动找我了」才恢复。打开后，他对⟨她⟩说的话里模型觉得是同意恢复的，也会恢复。模型可能被一句客气话哄过去，再去打扰一个没改主意的人，所以默认关。只看本人对⟨她⟩说的话；每恢复一次在「判断」页留一条记录，能撤回。"
+      },
+      "relearn_judge": {
+        "type": "bool",
+        "description": "重新记住忘掉的事交给模型（有风险）",
+        "default": false,
+        "hint": "对方用 /忘记 删掉的事，平时要他自己发 /记住 才会重新记。打开后，他对⟨她⟩说的话里模型觉得是要求重新记住的，也会记回来。模型可能认错，把他特意删掉的东西又记上，所以默认关。只看本人对⟨她⟩说的话，只记他这一句里新说的内容，库里删掉的原文不会被翻出来；每记回一次在「判断」页留一条记录。"
+      },
+      "tz_offset": {
+        "type": "int",
+        "description": "时区（相对 UTC 的小时数）",
+        "default": 8,
+        "hint": "北京时间填 8，美国东部填 -5。聊天、日程、画图、娱乐和 QQ 空间都按这个时区算。只能填整点，差半小时的地方（比如印度）先填相近的整点。"
+      },
+      "keep_days": {
+        "type": "int",
+        "description": "聊天记录保留天数",
+        "default": 30,
+        "hint": "超过的原始消息自动清掉，整理出来的记忆不受影响。"
+      }
+    }
+  },
+  "context": {
+    "type": "object",
+    "description": "带给模型的现场信息",
+    "items": {
+      "personality": {
+        "type": "string",
+        "description": "性格档位",
+        "default": "沿用原人设",
+        "options": [
+          "沿用原人设",
+          "温和",
+          "轻微吐槽",
+          "正常互损",
+          "嘴毒",
+          "火力全开"
+        ],
+        "hint": "控制台显示为沿用原人格、温声细语、俏皮嘴贫、阴阳怪气、尖酸刻薄、不知廉耻。"
+      },
+      "serious_mode": {
+        "type": "bool",
+        "description": "分清场合",
+        "default": true,
+        "hint": "开启时遇到求助、正事和情绪低落会收起玩笑。关闭时保持所选风格。沿用原人格时不追加性格提示。"
+      },
+      "follow_persona": {
+        "type": "bool",
+        "description": "忠于人设",
+        "default": true,
+        "hint": "开启时优先贴合原人物的说话方式。关闭时更突出所选性格，不改 AstrBot 的原文、身份与经历。"
+      },
+      "inject_transcript": {
+        "type": "bool",
+        "description": "回复时带上刚才的群聊记录",
+        "default": true,
+        "hint": "如果 AstrBot 自带的「群聊上下文感知」也开着，建议关掉其中一个，免得重复。"
+      },
+      "transcript_lines": {
+        "type": "int",
+        "description": "带多少条最近的群消息",
+        "default": 15,
+        "hint": "填 0 不带群消息。开启缓存和动态预算时，普通群聊最多带这里设置的条数。回顾往事时可按预算多带。"
+      },
+      "digest_count": {
+        "type": "int",
+        "description": "带几条「之前聊过什么」的概括",
+        "default": 2,
+        "hint": "填 0 不带摘要。开启缓存和动态预算时，普通群聊最多带这里设置的条数，摘要最多占预算的 12%。追问往事时可按预算多带。"
+      },
+      "budget_tokens": {
+        "type": "int",
+        "description": "动态上下文预算",
+        "default": 0,
+        "hint": "按 token 估算每轮带入的聊天记录和记忆。填 0 按条数。开启缓存的普通群聊同时受条数限制，其他情况按预算分配，条数为 0 的项目始终关闭。"
+      },
+      "thinking": {
+        "type": "string",
+        "description": "思考强度",
+        "default": "不指定",
+        "options": [
+          "不指定",
+          "最低",
+          "低",
+          "中",
+          "高"
+        ],
+        "hint": "让模型回复前想多久。想得越久越慢、越费 token；「不指定」就按模型线路自己的设置来。开着缓存优化时，群聊按群级的设置，个人单独设的只在私聊生效。"
+      },
+      "search_level": {
+        "type": "string",
+        "description": "搜索积极度",
+        "default": "关闭",
+        "options": [
+          "关闭",
+          "保守",
+          "均衡",
+          "积极",
+          "极致"
+        ],
+        "hint": "「积极」或「极致」配合通用缓存时，⟨白饭⟩提前搜索，闲聊少带网页工具。网址等仍交给原工具。想让模型每轮自行决定是否搜索，选「关闭」。搜索可能收费。"
+      },
+      "search_cache": {
+        "type": "bool",
+        "description": "复用搜索结果",
+        "default": false,
+        "hint": "开启主动搜索后，同一会话可以短期复用相同问题的公开资料。说「重新查」会跳过缓存。复用时仍可能产生模型费用。"
+      },
+      "read_forward": {
+        "type": "bool",
+        "description": "读取转发的聊天记录",
+        "default": true,
+        "hint": "有人转发聊天记录时，把里面的内容取回来给⟨她⟩看。私聊里单发一条转发⟨她⟩也会回。"
+      },
+      "forward_lines": {
+        "type": "int",
+        "description": "一段转发最多看多少条",
+        "default": 200,
+        "hint": "超过的部分不带。整段还有一万两千字的总上限。"
+      },
+      "private_merge_wait": {
+        "type": "float",
+        "description": "私聊连发合并：等多少秒",
+        "default": 4.0,
+        "hint": "私聊连发的图片和文字可一起回。最后一句带句号或问号时只等六成时间，最多等四倍。填 0 不等。"
+      },
+      "group_merge_wait": {
+        "type": "float",
+        "description": "群里被叫到后，等对方停下来几秒再回",
+        "default": 4.0,
+        "hint": "被叫到后等同一人补充图片或文字。最后一句带句号或问号时只等六成时间，最多等三倍。引用单独处理，填 0 不等。"
+      },
+      "stay_seconds": {
+        "type": "int",
+        "description": "回了某人之后，留多少秒",
+        "default": 120,
+        "hint": "这段时间里对方没 @ 接着说的话，也当成在跟⟨她⟩说；是不是对⟨她⟩说的由⟨她⟩自己判断，不是就不出声并离开。对方 @ 或引用了别人、只发「哈哈」这类水词、发的是⟨她⟩看不到的图时不算。每接一轮多调一次模型。填 0 关闭。"
+      },
+      "one_at_a_time": {
+        "type": "bool",
+        "description": "一次只写一条回复",
+        "default": true,
+        "hint": "同一个群、同一个私聊里，前一条回复发完才写下一条，这样⟨她⟩能看到自己刚说了什么，不会把同一句话说好几遍。等的时候同一个人又发的文字并在一起只回一次。对方连发时回复会晚几秒。"
+      },
+      "drop_repeat": {
+        "type": "bool",
+        "description": "刚说过的话不再发",
+        "default": true,
+        "hint": "要发的某一句和⟨她⟩五分钟内说过的话几乎一样，这一句就不发；整段都说过时只留第一句。"
+      },
+      "split_lines": {
+        "type": "bool",
+        "description": "回复长了自动分成几条发",
+        "default": true,
+        "hint": "⟨她⟩只管正常写一两句，由插件按句号、问号切开：20 字以内不切，太短的碎片并回去，偶尔把两句并成一条。⟨她⟩自己不知道会被切，所以不会为了凑条数硬加一句。"
+      },
+      "quote_reply": {
+        "type": "bool",
+        "description": "群里会搞混的时候才引用",
+        "default": true,
+        "hint": "⟨她⟩要回的那条已经不是群里最新的消息，或者同时还有别人在等⟨她⟩回，这时回复的第一条带引用；一对一、对方说完⟨她⟩就回的时候不引用。⟨她⟩自己插话、私聊、发语音时也不引用。开着这个就别再开 AstrBot 自带的「回复时引用」。"
+      },
+      "split_max": {
+        "type": "int",
+        "description": "一次最多分成几条",
+        "default": 3,
+        "hint": "超过的并在最后一条里，防止刷屏。"
+      },
+      "strip_period": {
+        "type": "bool",
+        "description": "去掉每条消息最后的句号",
+        "default": false,
+        "hint": "只去句末那一个句号，问号、感叹号和句子中间的标点都留着。"
+      },
+      "strip_emoji": {
+        "type": "bool",
+        "description": "去掉回复里的 emoji 小图标",
+        "default": false,
+        "hint": "只去 😂 这类 emoji 字符，QQ 表情和表情包不受影响。"
+      },
+      "group_rules": {
+        "type": "text",
+        "description": "群聊说话规则（接在人设后面）",
+        "default": "",
+        "hint": "默认留空：性格写在人设里，长短、给不给建议、会不会反问在上面几项选。想给群聊单独加规则再写在这里；这段内容固定不变，不影响缓存命中。写限制时带上原因，别写教⟨她⟩怎么演的话（「可以抬杠」「换个说法」这类），⟨她⟩会演过头。"
+      },
+      "reply_length": {
+        "type": "string",
+        "description": "回复说多长",
+        "default": "简短",
+        "options": [
+          "跟随人设",
+          "简短",
+          "适中",
+          "详细"
+        ],
+        "hint": "「简短」一两句就停，「适中」三五句以内，「详细」该展开就展开。对方认真问事情时，选哪档都会说清楚。「跟随人设」不加要求。能按群、按私聊单独设。"
+      },
+      "unasked_advice": {
+        "type": "string",
+        "description": "没人问时给不给建议",
+        "default": "跟随人设",
+        "options": [
+          "跟随人设",
+          "不主动给",
+          "可以给"
+        ],
+        "hint": "「不主动给」时，对方随口说说或发牢骚就听着，不叮嘱、不出主意。「跟随人设」不加要求。"
+      },
+      "ask_back": {
+        "type": "string",
+        "description": "会不会反过来问对方",
+        "default": "跟随人设",
+        "options": [
+          "跟随人设",
+          "少问",
+          "多问"
+        ],
+        "hint": "「少问」时，对方答了就接住，不为了把天聊下去找问题。「多问」时会多关心对方几句。「跟随人设」不加要求。"
+      },
+      "vary_hint": {
+        "type": "bool",
+        "description": "提醒⟨她⟩别老用同一种句式",
+        "default": false,
+        "hint": "默认关。打开后每次回复把⟨她⟩前几句话摆出来，让⟨她⟩换个开头和说法。有时会为了换说法而硬凑。"
+      },
+      "spice_rate": {
+        "type": "float",
+        "description": "给⟨她⟩一个随机「念头」的概率",
+        "default": 0,
+        "hint": "默认 0（关）。0 到 1：按这个概率在回复前塞一个切入角度（反问、装傻、曲解、翻旧账这类），适合爱抬杠的人设，温柔的人设别开。"
+      },
+      "recall_cancel": {
+        "type": "bool",
+        "description": "对方撤回后取消回复",
+        "default": false,
+        "hint": "有人撤回消息时：交给模型前撤回的，去掉那一条，其余照常回；模型生成中撤回的，这一轮不回。撤回的话不记进记忆。需要平台支持撤回通知（QQ）。"
+      }
+    }
+  },
+  "air": {
+    "type": "object",
+    "description": "读空气",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "没被 @ 也可以主动插话",
+        "default": true
+      },
+      "called_only": {
+        "type": "bool",
+        "description": "仅被呼叫时回复",
+        "default": false,
+        "hint": "在群里只响应点名、唤醒、@ 或引用⟨白饭⟩。暂停主动插话、续聊、跟读、补答、贴表情、戳回和群生活分享。私聊和管理指令不变。"
+      },
+      "talkativeness": {
+        "type": "float",
+        "description": "话痨程度",
+        "default": 1.0,
+        "hint": "1 是默认。调到 0.5 安静一半，调到 2 话多一倍。主要调这一个就够。"
+      },
+      "cooldown": {
+        "type": "int",
+        "description": "说完一句后至少歇几秒",
+        "default": 25,
+        "hint": "群里刷屏时会自动翻倍。"
+      },
+      "max_per_hour": {
+        "type": "int",
+        "description": "每个群每小时最多主动开口几次",
+        "default": 15,
+        "hint": "这是花钱的上限。0 表示不限。"
+      },
+      "followup_window": {
+        "type": "int",
+        "description": "⟨她⟩回了某人后，多少秒内算「还在跟⟨她⟩聊」",
+        "default": 120
+      },
+      "keywords": {
+        "type": "list",
+        "description": "感兴趣的关键词",
+        "default": [],
+        "hint": "消息里出现这些词时⟨她⟩更想说话，比如你们玩的游戏名。"
+      },
+      "owner_bonus": {
+        "type": "float",
+        "description": "主人说话时额外增加的意愿",
+        "default": 0,
+        "hint": "意愿攒到 1 就开口。默认 0，一视同仁；填 0.15 左右，主人说话时更容易接。"
+      },
+      "cold_hours": {
+        "type": "float",
+        "description": "安静多少小时后的第一句话算冷场",
+        "default": 3,
+        "hint": "冷场后有人说话，⟨她⟩更愿意接一句暖场。填 0 关闭。"
+      },
+      "debounce_sec": {
+        "type": "float",
+        "description": "决定开口后先等几秒",
+        "default": 4,
+        "hint": "等对方把话说完，连发的几条会合在一起回一次。填 0 不等。"
+      },
+      "allow_pass": {
+        "type": "bool",
+        "description": "允许⟨她⟩觉得没话说时选择不说",
+        "default": true,
+        "hint": "开着的话，偶尔会花了一次调用却什么都没发，但不会硬尬聊。"
+      },
+      "repeat_prob": {
+        "type": "float",
+        "description": "群里复读时跟着复读的概率",
+        "default": 0.5,
+        "hint": "连续三个人发一样的话时触发，不调模型。填 0 关闭。"
+      },
+      "repeat_breakers": {
+        "type": "list",
+        "description": "打断复读时说的话",
+        "default": [],
+        "hint": "跟复读时有两成概率改说这里面的一句，每行一句。留空就只会跟读。"
+      },
+      "react_enabled": {
+        "type": "bool",
+        "description": "会给消息贴小表情",
+        "default": true,
+        "hint": "不说话，只在别人的消息上贴个表情冒泡。需要 NapCat 支持。"
+      },
+      "react_prob": {
+        "type": "float",
+        "description": "看到好笑的消息时贴表情的概率",
+        "default": 0.1
+      },
+      "reactions": {
+        "type": "text",
+        "description": "可以贴的小表情",
+        "default": "赞,76\n笑哭,182\n吃瓜,271\n斜眼笑,178\n捂脸,264\n爱心,66\n疑问,32\n汪汪,277\n鼓掌,99\n大哭,9",
+        "hint": "每行「名称,QQ表情编号」。如果贴出来的表情和名称对不上，改这里的编号。"
+      },
+      "question_wait": {
+        "type": "float",
+        "description": "有人提问没人理时，等多少秒后由⟨她⟩来接",
+        "default": 40,
+        "hint": "填 0 关闭。"
+      },
+      "question_prob": {
+        "type": "float",
+        "description": "没人理的问题由⟨她⟩来接的概率",
+        "default": 0.5
+      },
+      "quiet_hours": {
+        "type": "string",
+        "description": "安静时段",
+        "default": "02:00-08:30",
+        "hint": "这个时段⟨她⟩很少主动说话，QQ 状态会挂「睡觉中」。留空表示没有安静时段。"
+      }
+    }
+  },
+  "memory": {
+    "type": "object",
+    "description": "记忆",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "开启记忆",
+        "default": true
+      },
+      "private_in_group": {
+        "type": "bool",
+        "description": "私下说的事，群里也记得",
+        "default": false,
+        "hint": "在群里跟某人说话时，对方私聊时告诉⟨她⟩的事和在群里说过的事一视同仁：话头沾边就给⟨她⟩看（会标明是私下说的）。这样不会出现私聊刚聊过、群里就装不认识的情况，但⟨她⟩可能当众接上对方私下说的事。别人提到这个人、⟨她⟩自己插话时不带。介意就关掉，关掉后私下的事彻底不进群。"
+      },
+      "elsewhere_hours": {
+        "type": "float",
+        "description": "记得多久以内在别处聊过的话",
+        "default": 12.0,
+        "hint": "跟某人说话时，附上⟨她⟩和这个人最近在别的群、私聊里聊过的几句（最多四轮），这样聊到一半换个地方⟨她⟩接得上。私聊里都带；群里只带对方这句话提到的。私聊里的话进不进群跟着上面那个开关走。填 0 关闭。"
+      },
+      "batch": {
+        "type": "int",
+        "description": "群里每攒够多少条消息整理一次",
+        "default": 60,
+        "hint": "每次整理调用一次模型。越大越省钱，记得越慢。冷场时也会自动整理。"
+      },
+      "private_batch": {
+        "type": "int",
+        "description": "私聊每攒够多少条消息整理一次",
+        "default": 24
+      },
+      "idle_minutes": {
+        "type": "float",
+        "description": "冷场多少分钟后整理",
+        "default": 5,
+        "hint": "群里或私聊安静了这么久，就把攒着的消息整理掉。"
+      },
+      "min_interval_min": {
+        "type": "int",
+        "description": "同一个会话两次整理至少间隔多少分钟",
+        "default": 20
+      },
+      "provider_id": {
+        "type": "string",
+        "description": "整理记忆用的模型 ID",
+        "default": "",
+        "hint": "留空就用当前对话的模型。可以填一个更便宜的模型的 ID。"
+      },
+      "card_limit": {
+        "type": "int",
+        "description": "回复时最多带几条关于发言人的印象",
+        "default": 6
+      },
+      "group_limit": {
+        "type": "int",
+        "description": "回复时最多带几条群里以前发生过的事",
+        "default": 4
+      },
+      "style_limit": {
+        "type": "int",
+        "description": "回复时带几条这个群的说话习惯",
+        "default": 0,
+        "hint": "填 0 不模仿群友句式，命中时只理解。大于 0 最多参考 5 条已批准的句式。群梗默认跟随这个上限，在「本群常用说法」里可单独选按审核结果使用，或只理解。"
+      },
+      "ttl_days": {
+        "type": "float",
+        "description": "短期记忆的保质期（天）",
+        "default": 5,
+        "hint": "近况和八卦过了这么多天会归档，不再带进对话；再被提起会续期。"
+      },
+      "max_per_person": {
+        "type": "int",
+        "description": "每个人最多保留多少条有效记忆",
+        "default": 40
+      },
+      "max_group": {
+        "type": "int",
+        "description": "每个群最多保留多少条梗和旧事",
+        "default": 80
+      },
+      "search_tool": {
+        "type": "bool",
+        "description": "让模型可以主动翻旧账",
+        "default": false,
+        "hint": "默认关。打开后⟨她⟩觉得眼前的背景不够用时，会自己去翻：记忆里字面带这个词的（归档的也翻）、意思相近的（配了嵌入模型时），以及这个会话还留着的聊天记录里的原话。群里只翻这个群的事和这个群里的人，私聊里只翻对方自己的和对方在的群的事。翻一次多一轮模型调用。"
+      }
+    }
+  },
+  "dream": {
+    "description": "做梦（夜里重新整理记忆）",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "每天夜里把记忆重新整理一遍",
+        "default": true,
+        "hint": "平时的整理是聊到哪记到哪，时间长了同一件事会存好几种说法。做梦时把一个人的全部记忆摊开重看：说的是同一件事的合并，一句塞两件事的拆开，同一类事反复出现的归纳成一条带时间的观察，其实长期不变的短期记忆转长期，被推翻的、没信息量的归档。什么都不真删，被合并和归档的原记忆都留着，/来源 编号 能翻回去。只整理上次做梦后有变动的人和群，同一个对象至少隔两天，每个对象一次模型调用。发 /做梦 看上次改了什么。"
+      },
+      "hour": {
+        "type": "int",
+        "description": "几点以后做（0 到 18）",
+        "default": 4,
+        "hint": "按插件设置的时区算。到点之后的六个小时里做一次，机器人那段时间没开就等第二天。"
+      },
+      "provider_id": {
+        "type": "string",
+        "description": "做梦用的模型 ID",
+        "default": "",
+        "hint": "留空就用「整理记忆用的模型」，那个也没填就用默认对话模型。做梦要通盘比较几十条记忆，可以单独挑一个聪明点的。"
+      },
+      "max_subjects": {
+        "type": "int",
+        "description": "一晚上最多整理几个对象",
+        "default": 12,
+        "hint": "一个人、一个群、⟨她⟩自己各算一个对象，越久没整理的排前面。没轮到的第二天接着。"
+      },
+      "min_items": {
+        "type": "int",
+        "description": "记忆不到几条的不整理",
+        "default": 8,
+        "hint": "记忆太少没什么可合并的，不值得花一次调用。"
+      },
+      "max_ops": {
+        "type": "int",
+        "description": "一个对象一次最多改几处",
+        "default": 12,
+        "hint": "防止一次改动太大。归档另有上限：一次最多归档这个对象四分之一的记忆。"
+      }
+    }
+  },
+  "embed": {
+    "description": "按意思找记忆（嵌入模型）",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "用嵌入模型按意思找记忆",
+        "default": true,
+        "hint": "需要先在 AstrBot 后台「模型提供商」里加一个嵌入（Embedding）提供商，加了就自动用，没加等于没开。开着时，群里判断「这句话沾不沾边」除了看字面，还看意思像不像：「你家主子呢」能对上⟨她⟩养的猫。每条要回的消息多一次嵌入请求，最多等 2 秒，超时或接口不通就自动按字面匹配，不影响回话。发 /向量 看状态。"
+      },
+      "provider": {
+        "type": "string",
+        "description": "用哪个嵌入提供商（填提供商 ID）",
+        "default": "",
+        "hint": "留空就用后台里的第一个嵌入提供商，只配了一个的话不用填。换了嵌入模型不用手动处理：旧的向量自动作废，后台重新算。"
+      },
+      "auto": {
+        "type": "bool",
+        "description": "自动校准门槛",
+        "default": true,
+        "hint": "不同向量模型打的分差别很大。打开后，第一次用某个模型时拿一组固定的句子试算一次，按结果定下面两个门槛，换了模型会重新算。关掉就用下面填的数。"
+      },
+      "threshold": {
+        "type": "float",
+        "description": "多像才算沾边（取记忆的门槛）",
+        "default": 0.53,
+        "hint": "关掉自动校准才用这里的数。0 到 1，越高越不容易想起来。发 /向量 一句话，看该对上的记忆是多少分、不该对上的是多少分，取中间。"
+      },
+      "self_threshold": {
+        "type": "float",
+        "description": "多像才算在问⟨她⟩的事（群里给⟨她⟩看自己日子的门槛）",
+        "default": 0.6,
+        "hint": "关掉自动校准才用这里的数。群里有人冲着⟨她⟩说话、但问法不在固定的那批问法里时，再看这句话和⟨她⟩的小世界、今天的日程像不像，够像就当作问到⟨她⟩了。应该比上面那个高一些。填 0 就只认固定问法，自动校准开着时填 0 也算数。"
+      }
+    }
+  },
+  "life": {
+    "description": "⟨她⟩自己的日子",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "让⟨她⟩有自己的日常生活",
+        "default": true,
+        "hint": "装上就马上排今天的日程，之后每天零点排新的一天（按「基础设置」里的时区）。每天调一次模型，按人设和小世界排出当天各时间段在做什么。私聊时⟨她⟩知道自己此刻在干嘛、今天发生过什么、手头有哪些没做完的事；群里只有冲着⟨她⟩明确问到⟨她⟩的事才给⟨她⟩看。"
+      },
+      "world": {
+        "type": "list",
+        "description": "小世界：⟨她⟩常去的地方、身边常出现的人",
+        "default": [],
+        "hint": "一行一个，写成「名字：说明」，比如「街角书店：⟨她⟩上班的地方」「阿满：邻居，爱串门」。留空就行：下次排日程时会按人设自动定一份，之后锁住，在「记忆」里⟨她⟩自己的那几条能看到。自己填了就以这份为准，每天的日程只从里面取，模型不会往里加，下一次排日程生效。"
+      },
+      "share": {
+        "type": "bool",
+        "description": "⟨她⟩的事有进展时主动在群里说一声",
+        "default": false,
+        "hint": "默认关：群里没人问⟨她⟩就不说自己的事。打开后一天最多一次，只在最近 6 小时有人说话的群里说，安静时段和被 /闭嘴 时不说。多花一次调用。"
+      },
+      "thread_limit": {
+        "type": "int",
+        "description": "回复时带几件没做完的事",
+        "default": 3,
+        "hint": "每件一行。填 0 不带，只在聊到相关话题时才带。"
+      },
+      "provider_id": {
+        "type": "string",
+        "description": "排日程用的模型 ID",
+        "default": "",
+        "hint": "留空用对话模型。日程写得有没有意思直接影响效果，一天就一次，不建议换成太弱的模型。"
+      },
+      "state_effects": {
+        "type": "bool",
+        "description": "让⟨她⟩此刻在做的事影响说话",
+        "default": false,
+        "hint": "打开后，⟨她⟩忙的时候回得短一些、少插话、少主动找人，闲的时候反过来。不会让⟨她⟩主动聊自己在干什么。"
+      },
+      "state_sim": {
+        "type": "bool",
+        "description": "模拟精力和心情",
+        "default": false,
+        "hint": "按时间、日程和最近聊天，在本地算⟨她⟩的精力、心情、想不想说话，不花模型费用。要和上一项一起开才起作用。"
+      },
+      "sleep_mode": {
+        "type": "string",
+        "description": "⟨她⟩睡觉时怎么回消息",
+        "default": "只停主动联系",
+        "options": [
+          "只停主动联系",
+          "完全不回",
+          "只回被@的",
+          "私聊照常回",
+          "晚点再回",
+          "会被叫醒"
+        ],
+        "hint": "日程里⟨她⟩在睡觉时的回复方式。默认「只停主动联系」和以前一样：被叫到照常回，只是不主动找人。"
+      },
+      "sleep_delay": {
+        "type": "int",
+        "description": "睡着时晚多久再回",
+        "default": 20,
+        "hint": "只在上一项选「晚点再回」时用。"
+      },
+      "sleep_exempt": {
+        "type": "list",
+        "description": "睡觉时也照常回的人",
+        "default": [],
+        "hint": "这些人找⟨她⟩时，不管⟨她⟩睡没睡都照常回。每行一个 QQ 号。"
+      },
+      "sleep_admin_exempt": {
+        "type": "bool",
+        "description": "管理员找⟨她⟩时照常回",
+        "default": true,
+        "hint": "打开后，管理员找⟨她⟩不受睡觉影响。"
+      }
+    }
+  },
+  "reach": {
+    "type": "object",
+    "description": "主动私聊",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "⟨她⟩可以主动私聊名单里的人",
+        "default": true,
+        "hint": "发给谁用指令勾：/主动名单 看所有好友和私聊过⟨她⟩的人，/主动开 1 3、/主动关 2 来改，没勾过的人默认不发。⟨她⟩睡着、日程标着忙、免打扰时段都不发；上一条对方没回就不追，连着两次没回就停下，等对方先开口。发之前⟨她⟩自己会看一眼，没话说就不发。「私聊也启用记忆」要开着。"
+      },
+      "idle_days": {
+        "type": "float",
+        "description": "几天没说话算「好久没聊」",
+        "default": 3.0,
+        "hint": "对方在群里或私聊里跟⟨她⟩说过话都算聊过。填 0 就不因为这个去找人。"
+      },
+      "min_gap_hours": {
+        "type": "float",
+        "description": "因为「好久没聊」或自己的事找同一个人，至少隔几小时",
+        "default": 20.0,
+        "hint": "上一次对方没回的话，这个间隔翻倍。"
+      },
+      "share": {
+        "type": "bool",
+        "description": "⟨她⟩自己的事有进展时私聊告诉他们",
+        "default": true,
+        "hint": "用的是日程里「想跟人说一声的事」，要开着「⟨她⟩自己的日子」。"
+      },
+      "daily_max": {
+        "type": "int",
+        "description": "每人每天最多主动找几次",
+        "default": 2,
+        "hint": "问候和别的由头都算在里面，主动程度调得再高也不超过。填 0 就是不主动找。"
+      },
+      "greet_morning_prob": {
+        "type": "float",
+        "description": "早上问候的概率",
+        "default": 0.5,
+        "hint": "⟨她⟩起床后一个半小时内，随机挑个时刻。0 到 1，填 0 就是不问候。时间按⟨她⟩的日程和插件的时区走。"
+      },
+      "greet_noon_prob": {
+        "type": "float",
+        "description": "中午问候的概率",
+        "default": 0.2,
+        "hint": "11 点半到 13 点半之间。填 0 就是不问候。"
+      },
+      "greet_night_prob": {
+        "type": "float",
+        "description": "睡前问候的概率",
+        "default": 0.5,
+        "hint": "⟨她⟩睡觉前一小时内。填 0 就是不问候。"
+      },
+      "greet_gap_hours": {
+        "type": "float",
+        "description": "问候离上一次主动找他至少隔几小时",
+        "default": 4.0,
+        "hint": "免得短时间里连着找人。上一条主动消息对方还没回的时候，不会再发问候。对方找⟨她⟩说话不受这个限制。"
+      },
+      "queue": {
+        "type": "bool",
+        "description": "用候选队列安排主动联系",
+        "default": false,
+        "hint": "默认关闭，按问候机会和间隔找人。打开后由候选队列挑时机，下面的「主动程度」才起作用。"
+      },
+      "level": {
+        "type": "string",
+        "description": "主动程度",
+        "default": "自定义",
+        "options": [
+          "自定义",
+          "高冷",
+          "慢热",
+          "自然",
+          "主动",
+          "黏人"
+        ]
+      },
+      "group": {
+        "type": "bool",
+        "description": "也允许在群里主动找人",
+        "default": false
+      }
+    }
+  },
+  "decision": {
+    "type": "object",
+    "description": "智能决策（群聊要不要开口）",
+    "items": {
+      "mode": {
+        "type": "string",
+        "description": "群聊决策方式",
+        "default": "关闭",
+        "options": [
+          "关闭",
+          "规则判断",
+          "混合判断",
+          "智能判断",
+          "主模型判断"
+        ],
+        "hint": "默认关闭，按读空气的规则决定开不开口。打开后由规则或模型判断，并留下决策日志。"
+      },
+      "provider_id": {
+        "type": "string",
+        "description": "决策用的模型 ID",
+        "default": ""
+      },
+      "thinking": {
+        "type": "string",
+        "description": "决策时的思考强度",
+        "default": "最低",
+        "options": [
+          "不指定",
+          "最低",
+          "低",
+          "中",
+          "高"
+        ]
+      },
+      "context_tokens": {
+        "type": "int",
+        "description": "决策最多带多少上下文（token）",
+        "default": 1000
+      },
+      "timeout": {
+        "type": "float",
+        "description": "决策等多久算超时（秒）",
+        "default": 8.0
+      },
+      "daily_calls": {
+        "type": "int",
+        "description": "决策每天最多调用几次",
+        "default": 400
+      },
+      "daily_cost": {
+        "type": "float",
+        "description": "决策每天最多花多少元",
+        "default": 0
+      },
+      "merge_window": {
+        "type": "float",
+        "description": "群里几个人接连说话时等几秒一起判断",
+        "default": 4.0
+      },
+      "share_cap": {
+        "type": "int",
+        "description": "⟨她⟩在群里近期发言最多占几成（%）",
+        "default": 30
+      },
+      "topic_repeat": {
+        "type": "int",
+        "description": "同一个话题最多主动参与几次",
+        "default": 3
+      },
+      "bots": {
+        "type": "list",
+        "description": "视为机器人的 QQ 号",
+        "default": []
+      },
+      "log_days": {
+        "type": "int",
+        "description": "决策日志保留几天",
+        "default": 14
+      }
+    }
+  },
+  "topics": {
+    "type": "object",
+    "description": "未完话题",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "记住没聊完的事，之后自然问起",
+        "default": false,
+        "hint": "默认关闭。打开后会记下别人说过、还没结果的事，过几天自然地问一句。"
+      },
+      "follow_up": {
+        "type": "bool",
+        "description": "允许为这些事主动找人",
+        "default": true
+      },
+      "max_asks": {
+        "type": "int",
+        "description": "同一件事最多问几次",
+        "default": 2
+      },
+      "expire_days": {
+        "type": "int",
+        "description": "没有约定时间的事多久后放下",
+        "default": 30
+      },
+      "inject_max": {
+        "type": "int",
+        "description": "每次回复最多想起几件",
+        "default": 2
+      },
+      "sensitive_strict": {
+        "type": "bool",
+        "description": "敏感的事更谨慎",
+        "default": true
+      }
+    }
+  },
+  "growth": {
+    "type": "object",
+    "description": "角色成长",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "让⟨她⟩慢慢形成自己的习惯",
+        "default": false,
+        "hint": "默认关闭。打开后会从平时聊天里慢慢攒出一些说话习惯，要不要生效可以自己审。"
+      },
+      "review": {
+        "type": "string",
+        "description": "成长怎样生效",
+        "default": "半自动",
+        "options": [
+          "手动",
+          "半自动",
+          "全自动"
+        ]
+      },
+      "min_evidence": {
+        "type": "int",
+        "description": "重要习惯至少要出现几次",
+        "default": 3
+      },
+      "summary_chars": {
+        "type": "int",
+        "description": "成长摘要最多多少字",
+        "default": 300
+      },
+      "decay_days": {
+        "type": "int",
+        "description": "多久没出现的习惯开始淡化",
+        "default": 45
+      }
+    }
+  },
+  "reflect": {
+    "type": "object",
+    "description": "自我反思",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "定期回顾自己的表现",
+        "default": false,
+        "hint": "默认关闭。打开后每隔一段时间回看自己说过的话，找值得调整的地方。每次调用一次模型。"
+      },
+      "provider_id": {
+        "type": "string",
+        "description": "反思用的模型 ID",
+        "default": ""
+      },
+      "thinking": {
+        "type": "string",
+        "description": "反思时的思考强度",
+        "default": "最低",
+        "options": [
+          "不指定",
+          "最低",
+          "低",
+          "中",
+          "高"
+        ]
+      },
+      "every": {
+        "type": "string",
+        "description": "多久反思一次",
+        "default": "每天",
+        "options": [
+          "每周",
+          "每天",
+          "每12小时",
+          "每6小时"
+        ]
+      },
+      "min_messages": {
+        "type": "int",
+        "description": "新消息不到多少条就跳过",
+        "default": 60
+      },
+      "daily_calls": {
+        "type": "int",
+        "description": "每天最多反思几次",
+        "default": 4
+      }
+    }
+  },
+  "sticker": {
+    "type": "object",
+    "description": "表情包",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "开启表情包功能",
+        "default": true
+      },
+      "vision_provider_id": {
+        "type": "string",
+        "description": "识图模型 ID",
+        "default": "",
+        "hint": "填一个能看图的模型的 ID。不填的话会用对话模型来认表情（见下一项）。填了以后，群里没 @ ⟨她⟩的普通图片也归它：有人点名⟨她⟩时补一句描述，每张只识别一次。"
+      },
+      "use_chat_model": {
+        "type": "bool",
+        "description": "没填识图模型时，用对话模型来认表情",
+        "default": true,
+        "hint": "对话模型能看图就能用；它看不了图的话，连续失败 3 次会自动停，不会一直花钱。认不出来的表情只能归到「其他」，⟨她⟩基本不会去用。"
+      },
+      "understand": {
+        "type": "bool",
+        "description": "看懂别人发的表情包",
+        "default": true,
+        "hint": "每张表情只识别一次，之后直接查表。没填识图模型时借对话模型来认，一样花钱（见上一项）。关掉后，普通图片也不再补描述。"
+      },
+      "steal": {
+        "type": "bool",
+        "description": "从群里偷表情包",
+        "default": false
+      },
+      "steal_min_seen": {
+        "type": "int",
+        "description": "一张表情出现几次才偷",
+        "default": 2,
+        "hint": "只偷群里常用的。"
+      },
+      "auto_approve": {
+        "type": "bool",
+        "description": "识图确认合适的表情自动通过",
+        "default": true,
+        "hint": "开启时，识图明确确认合适才可自动通过。没有确认结果的进待审，识别为不合适的拒绝收录。关闭后，新收表情先送待审。"
+      },
+      "gap": {
+        "type": "int",
+        "description": "两次发表情包之间至少隔几条回复",
+        "default": 2,
+        "hint": "2 表示最多每三条回复带一次。"
+      },
+      "auto_rate": {
+        "type": "float",
+        "description": "插件替⟨她⟩配表情的概率",
+        "default": 0.3,
+        "hint": "0 到 1。⟨她⟩自己没要表情时，插件按这个概率看这句话配不配得上一张（描述沾边，或语气对得上某个类别），配不上不硬发。填 0 就只在⟨她⟩自己要的时候发。"
+      },
+      "max_count": {
+        "type": "int",
+        "description": "表情包库最多存多少张",
+        "default": 300
+      },
+      "max_kb": {
+        "type": "int",
+        "description": "单张表情最大多少 KB",
+        "default": 2048
+      },
+      "recognize_per_hour": {
+        "type": "int",
+        "description": "每小时最多识别多少张",
+        "default": 40,
+        "hint": "控制识图花费。0 表示不限。"
+      },
+      "categories": {
+        "type": "list",
+        "description": "表情包类别",
+        "default": [
+          "开心",
+          "嘲讽",
+          "无语",
+          "生气",
+          "委屈",
+          "疑惑",
+          "震惊",
+          "摆烂",
+          "得意",
+          "赞同",
+          "拒绝",
+          "其他"
+        ]
+      }
+    }
+  },
+  "voice": {
+    "type": "object",
+    "description": "语音",
+    "items": {
+      "self_decide": {
+        "type": "bool",
+        "description": "让⟨她⟩自己决定什么时候发语音",
+        "default": false,
+        "hint": "关着时⟨她⟩不会自己想发语音，AstrBot 的「文字转语音」照⟨她⟩的概率触发。有人明说要听语音时仍会发。开了之后⟨她⟩想用语音说某句话时会自己标出来；这时建议把 AstrBot 里语音的触发概率调成 0，否则两边会叠加。可在语音实验室启用 Live，或使用 AstrBot 的语音合成。"
+      },
+      "max_len": {
+        "type": "int",
+        "description": "超过多少字的回复不发语音",
+        "default": 40
+      },
+      "gap": {
+        "type": "int",
+        "description": "两次语音之间至少隔几条回复",
+        "default": 2
+      }
+    }
+  },
+  "poke": {
+    "type": "object",
+    "description": "戳一戳",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "理会戳一戳",
+        "default": true,
+        "hint": "有人戳⟨她⟩时会回一句、戳回去或装没看见；⟨她⟩自己回话时偶尔也会戳人。"
+      },
+      "reply_prob": {
+        "type": "float",
+        "description": "被戳时回一句话的概率",
+        "default": 0.6,
+        "hint": "回话要调用一次模型。"
+      },
+      "back_prob": {
+        "type": "float",
+        "description": "被戳时直接戳回去的概率",
+        "default": 0.3,
+        "hint": "不调模型。两个概率加起来不到 1 的部分就是装没看见。"
+      }
+    }
+  },
+  "status": {
+    "type": "object",
+    "description": "QQ 状态和签名",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "自动切换 QQ 在线状态",
+        "default": false,
+        "hint": "按真实情况切换：安静时段睡觉、半夜还在聊就熬夜、被连着骂就 emo、群里很热闹就摸鱼、很久没人说话就无聊。"
+      },
+      "max_per_day": {
+        "type": "int",
+        "description": "一天最多换几次状态",
+        "default": 8,
+        "hint": "两次之间至少隔 20 分钟。换太勤有被风控的风险。"
+      },
+      "statuses": {
+        "type": "text",
+        "description": "状态码表",
+        "default": "在线,10,0\n睡觉中,10,1016\n熬夜中,10,1032\n摸鱼中,10,1300\nemo中,10,1401\n听歌中,10,1028\n学习中,10,1018\ntimi中,10,1027\n无聊中,10,1060\n请勿打扰,70,0\n忙碌,50,0",
+        "hint": "每行「名称,status,ext_status」。如果某个状态显示不对，改这里的数字或删掉那一行。"
+      },
+      "roast_words": {
+        "type": "list",
+        "description": "被这些词骂多了会 emo",
+        "default": [
+          "傻逼",
+          "sb",
+          "滚",
+          "废物",
+          "人机",
+          "弱智",
+          "闭嘴",
+          "垃圾"
+        ]
+      },
+      "signature": {
+        "type": "bool",
+        "description": "每天换一句个性签名",
+        "default": false,
+        "hint": "每天调用一次模型，让⟨她⟩按人设和最近的聊天写一句。"
+      },
+      "signature_time": {
+        "type": "string",
+        "description": "几点换签名",
+        "default": "10:00"
+      }
+    }
+  },
+  "bill": {
+    "type": "object",
+    "description": "账单",
+    "items": {
+      "price_in_miss": {
+        "type": "float",
+        "description": "输入单价（未命中缓存），元 / 百万 token",
+        "default": 0,
+        "hint": "去你的模型服务商价格页抄过来。三个单价都不填的话，账单只显示 token 数。"
+      },
+      "price_in_hit": {
+        "type": "float",
+        "description": "输入单价（命中缓存），元 / 百万 token",
+        "default": 0
+      },
+      "price_out": {
+        "type": "float",
+        "description": "输出单价，元 / 百万 token",
+        "default": 0
+      },
+      "daily_token_budget": {
+        "type": "int",
+        "description": "每日 token 预算（单位：万）",
+        "default": 0,
+        "hint": "当天用量超过后，停掉主动插话、识图和记忆整理，被 @ 仍然正常回复。0 表示不限。"
+      },
+      "daily_cost_budget": {
+        "type": "float",
+        "description": "每日花费预算（元）",
+        "default": 0,
+        "hint": "需要先填好上面的单价。0 表示不限。"
+      },
+      "memory_daily_cost": {
+        "type": "float",
+        "description": "记忆整理每天最多花多少元",
+        "default": 0
+      },
+      "reflect_daily_cost": {
+        "type": "float",
+        "description": "自我反思每天最多花多少元",
+        "default": 0
+      },
+      "reach_daily_cost": {
+        "type": "float",
+        "description": "主动私聊每天最多花多少元",
+        "default": 0
+      }
+    }
+  },
+  "route": {
+    "type": "object",
+    "description": "模型分流",
+    "items": {
+      "group": {
+        "description": "群聊用哪个模型",
+        "type": "string",
+        "_special": "select_provider",
+        "default": "",
+        "hint": "从 AstrBot 里配好的提供商中选一个。留空就跟 AstrBot 的默认设置走。"
+      },
+      "private": {
+        "description": "私聊用哪个模型",
+        "type": "string",
+        "_special": "select_provider",
+        "default": "",
+        "hint": "普通用户私聊⟨她⟩的时候用。留空就跟 AstrBot 的默认设置走。"
+      },
+      "admin_private": {
+        "description": "管理员私聊用哪个模型",
+        "type": "string",
+        "_special": "select_provider",
+        "default": "",
+        "hint": "AstrBot 管理员名单里的人私聊⟨她⟩的时候用。留空就和上面「私聊」用同一个。"
+      },
+      "enabled": {
+        "description": "开启分流",
+        "type": "bool",
+        "default": true,
+        "hint": "关掉后三类消息都回到 AstrBot 的默认设置，上面选的东西会留着。"
+      },
+      "private_default": {
+        "description": "私聊：没设置过的人默认",
+        "type": "string",
+        "options": [
+          "允许",
+          "不允许"
+        ],
+        "default": "允许",
+        "hint": "选「不允许」时，新来的人私聊⟨她⟩不会有反应，但会出现在 /私聊名单 里，你再决定开不开。管理员永远不受限制。要用这个名单，AstrBot 自带的私聊得先开着。"
+      },
+      "private_deny_reply": {
+        "description": "私聊被关掉的人找⟨她⟩时回的话",
+        "type": "string",
+        "default": "",
+        "hint": "留空就是完全不回。填了的话，同一个人一小时内最多回一次，不经过模型，不花钱。"
+      },
+      "group_default": {
+        "description": "群聊：没设置过的群默认",
+        "type": "string",
+        "options": [
+          "允许",
+          "不允许"
+        ],
+        "default": "允许",
+        "hint": "选「不允许」时，⟨她⟩在新群里不说话，直到你用 /群开 打开。管理员在群里叫⟨她⟩不受限制。"
+      }
+    }
+  },
+  "cache": {
+    "type": "object",
+    "description": "提示词缓存",
+    "items": {
+      "enabled": {
+        "description": "通用缓存优化与统计",
+        "type": "bool",
+        "default": true,
+        "hint": "在对话请求中稳定工具顺序和工具列表，按模型统计缓存读取情况，并为原生 Claude、官方 GPT 和 DeepSeek 做专项优化。关闭后，服务商自带的缓存仍可能生效。"
+      },
+      "sort_prompt": {
+        "description": "白饭提示词排序",
+        "type": "string",
+        "options": [
+          "跟随缓存",
+          "优化排序",
+          "原始顺序"
+        ],
+        "default": "跟随缓存",
+        "hint": "默认跟随上面的通用缓存开关。优化排序会把共用规则放前面，表情类别放最后，更容易命中缓存。原始顺序不调整。单独改顺序不会关闭缓存和统计，也不会修改人设文字。"
+      },
+      "system_ttl": {
+        "description": "人设和工具缓存时长",
+        "type": "string",
+        "options": [
+          "1小时",
+          "5分钟"
+        ],
+        "default": "1小时",
+        "hint": "仅适用于原生 Anthropic 接口。聊天间隔较长可选 1 小时，实际有效期和费用由服务商决定。"
+      },
+      "history": {
+        "description": "标记对话历史",
+        "type": "bool",
+        "default": true,
+        "hint": "仅适用于原生 Anthropic 接口。尝试给完整历史对话加缓存标记，不会截短对话。"
+      },
+      "history_ttl": {
+        "description": "历史缓存时长",
+        "type": "string",
+        "options": [
+          "1小时",
+          "5分钟"
+        ],
+        "default": "1小时",
+        "hint": "仅适用于原生 Anthropic 接口的历史标记。人设和工具设为 5 分钟时，历史也按 5 分钟处理。"
+      }
+    }
+  },
+  "paint": {
+    "type": "object",
+    "description": "画图",
+    "items": {
+      "api": {
+        "description": "画图接口",
+        "type": "object",
+        "items": {
+          "api_key": {
+            "type": "string",
+            "description": "通用服务密钥",
+            "default": "",
+            "hint": "在所选画图服务的控制台创建。只填在这里，不要发给任何人。",
+            "secret": true
+          },
+          "model": {
+            "type": "string",
+            "description": "模型名",
+            "default": "",
+            "hint": "填画图服务给的模型 ID，GPT Image、Seedream 都行。GPT Image 自动使用 OpenAI 协议。没填之前不能画图。"
+          },
+          "size": {
+            "type": "string",
+            "description": "图片大小",
+            "default": "2K",
+            "hint": "方舟通常填 2K。GPT Image 可点选方图、竖图或横图。具体尺寸以模型支持为准。"
+          },
+          "watermark": {
+            "type": "bool",
+            "description": "带「AI 生成」水印",
+            "default": false,
+            "hint": "只对方舟生效。OpenAI 兼容协议不发送水印参数。"
+          },
+          "base_url": {
+            "type": "string",
+            "description": "通用服务地址",
+            "default": "",
+            "hint": "填画图服务的接口地址。火山方舟是 https://ark.cn-beijing.volces.com/api/v3，OpenAI 是 https://api.openai.com/v1，中转站看它给的说明。需要同时使用两家服务时，在下方填写 OpenAI 专用地址和密钥。"
+          },
+          "protocol": {
+            "type": "string",
+            "description": "默认画图协议",
+            "options": [
+              "自动识别",
+              "OpenAI 兼容",
+              "方舟"
+            ],
+            "default": "自动识别",
+            "hint": "自动识别时，gpt-image- 开头的模型走 OpenAI 兼容接口，其他走方舟。中转自定义模型名可手动指定。"
+          }
+        }
+      },
+      "limit": {
+        "description": "额度",
+        "type": "object",
+        "items": {
+          "per_user": {
+            "type": "int",
+            "description": "每人每天最多画几张",
+            "default": 5,
+            "hint": "管理员不受限。只有画成功的才算数。"
+          },
+          "per_day": {
+            "type": "int",
+            "description": "所有人每天一共最多画几张",
+            "default": 50,
+            "hint": "每张图的价钱看模型，用大图、高清时贵得多，先看服务商的价目再定。另有「每日接口请求上限」，在画图工作室的额度里改。"
+          }
+        }
+      },
+      "self": {
+        "description": "画⟨她⟩自己",
+        "type": "object",
+        "items": {
+          "look": {
+            "type": "text",
+            "description": "⟨她⟩长什么样",
+            "default": "",
+            "hint": "一两句话写清长相和常穿的衣服，比如：二十多岁，黑色短发，戴细框眼镜，常穿米色针织衫。不填的话，画⟨她⟩自己时多半只拍到⟨她⟩眼前的东西，拍不到⟨她⟩本人。想让每次都是同一张脸，再用 /设形象 给一张参考图。"
+          },
+          "style": {
+            "type": "string",
+            "description": "生活照的风格",
+            "default": "手机随手拍的生活照，自然光，不摆拍，画面里不要出现文字",
+            "hint": "画⟨她⟩自己或⟨她⟩身边的东西时，会把这句加在提示词最后。"
+          }
+        }
+      },
+      "basic": {
+        "description": "其他",
+        "type": "object",
+        "items": {
+          "tool_enabled": {
+            "type": "bool",
+            "description": "让⟨她⟩自己决定画图",
+            "default": true,
+            "hint": "打开后，跟⟨她⟩说「画只猫」「看看你晚饭」⟨她⟩会自己画。用到的那一次会多一轮模型调用。关掉就只能用 /画 指令。改完要重载插件才生效。"
+          },
+          "ack": {
+            "type": "bool",
+            "description": "用指令画图时先回一句「在画了」",
+            "default": true,
+            "hint": "出图要十几秒到几十秒，先回一句免得以为没反应。"
+          },
+          "file_fallback": {
+            "type": "bool",
+            "description": "图发不出去时改成文件发",
+            "default": true,
+            "hint": "图片方式发两次都失败后，把图当成文件再发一次。文件走的是 QQ 另一条上传通道，聊天里会显示成一个图片文件，要点开才能看。"
+          }
+        }
+      },
+      "openai": {
+        "description": "OpenAI 专用接口",
+        "type": "object",
+        "items": {
+          "base_url": {
+            "type": "string",
+            "description": "OpenAI 专用地址",
+            "default": "",
+            "hint": "仅在两套接口分开使用时填写。官方基础地址为 https://api.openai.com/v1。专用地址和密钥都留空时沿用通用配置。"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "OpenAI 专用密钥",
+            "default": "",
+            "secret": true,
+            "hint": "与专用地址配套使用。只填一项时暂停 OpenAI 出图，不会混用两套凭据。"
+          }
+        }
+      }
+    }
+  },
+  "fun": {
+    "type": "object",
+    "description": "娱乐",
+    "items": {
+      "basic": {
+        "type": "object",
+        "description": "基础设置",
+        "items": {
+          "enabled": {
+            "type": "bool",
+            "description": "启用娱乐功能",
+            "default": true
+          },
+          "groups": {
+            "type": "list",
+            "description": "生效的群号",
+            "default": [],
+            "hint": "留空表示机器人所在的所有群都生效。"
+          },
+          "owner_qq": {
+            "type": "string",
+            "description": "主人的 QQ 号",
+            "default": "",
+            "hint": "这个号可以删任何语录。AstrBot 的管理员也可以。"
+          },
+          "keep_days": {
+            "type": "int",
+            "description": "发言计数保留天数",
+            "default": 90
+          }
+        }
+      },
+      "rank": {
+        "type": "object",
+        "description": "水群榜",
+        "items": {
+          "daily_report": {
+            "type": "bool",
+            "description": "每天定时在群里发水群榜",
+            "hint": "需要白饭分流保存含默认开关的名单。群已关闭或无法确认分流设置时跳过，当天不自动补发。",
+            "default": false
+          },
+          "report_time": {
+            "type": "string",
+            "description": "定时播报的时间",
+            "default": "23:30",
+            "hint": "24 小时制。"
+          },
+          "min_messages": {
+            "type": "int",
+            "description": "当天少于多少条消息就不播报",
+            "default": 20
+          },
+          "roast": {
+            "type": "bool",
+            "description": "榜单后面让机器人点评上榜的人",
+            "default": false,
+            "hint": "每次点评调用一次模型，用的是机器人当前的人设。同一个群 10 分钟内最多点评一次。"
+          }
+        }
+      },
+      "gacha": {
+        "type": "object",
+        "description": "抽卡",
+        "items": {
+          "pool": {
+            "type": "text",
+            "description": "卡池",
+            "default": "SSR,2\nSR,10\nR,88",
+            "hint": "每行一档，写「名称,概率」，从最稀有的写起。概率是相对权重，不用凑满 100。"
+          },
+          "pity": {
+            "type": "int",
+            "description": "保底抽数",
+            "default": 80,
+            "hint": "连续这么多抽没出最稀有的，下一抽必出。0 表示没有保底。"
+          }
+        }
+      }
+    }
+  },
+  "qzone": {
+    "type": "object",
+    "description": "空间说说",
+    "items": {
+      "owner_qq": {
+        "type": "string",
+        "description": "主人的 QQ 号",
+        "default": "",
+        "hint": "只有这个号和 AstrBot 的管理员能用本插件的指令。"
+      },
+      "visible": {
+        "type": "string",
+        "description": "说说谁能看",
+        "default": "好友",
+        "hint": "刚装上测试时建议先选「仅自己」，确认没问题再放开。",
+        "options": [
+          "好友",
+          "所有人",
+          "仅自己"
+        ]
+      },
+      "auto_post": {
+        "type": "bool",
+        "description": "每天自动发一条说说",
+        "default": false,
+        "hint": "默认关。开了之后⟨她⟩每天最多发一条，素材来自「白饭·聊天」整理的群聊概括（只用群聊的，不碰私聊）。没有素材或⟨她⟩觉得没什么可说的那天就不发。"
+      },
+      "auto_window": {
+        "type": "string",
+        "description": "自动发的时间段",
+        "default": "12:00-23:00",
+        "hint": "每天在这个时间段里随机挑一个时刻发。"
+      },
+      "auto_prob": {
+        "type": "float",
+        "description": "每天发的概率",
+        "default": 0.7,
+        "hint": "0.7 表示大约十天里有七天会发，不是每天都发更像真人。"
+      },
+      "groups": {
+        "type": "list",
+        "description": "只用这些群的聊天当素材",
+        "default": [],
+        "hint": "填群号。留空表示聊天插件记录的所有群都可以当素材。"
+      },
+      "provider_id": {
+        "type": "string",
+        "description": "写说说用的模型 ID",
+        "default": "",
+        "hint": "留空就用你最近一次发指令的那个会话当前的模型。"
+      }
+    }
+  },
+  "_baifan_import": {
+    "type": "object",
+    "description": "旧插件配置导入记录",
+    "invisible": true,
+    "items": {
+      "route": {
+        "type": "bool",
+        "description": "模型分流",
+        "default": false,
+        "invisible": true
+      },
+      "cache": {
+        "type": "bool",
+        "description": "提示词缓存",
+        "default": false,
+        "invisible": true
+      },
+      "paint": {
+        "type": "bool",
+        "description": "画图",
+        "default": false,
+        "invisible": true
+      },
+      "fun": {
+        "type": "bool",
+        "description": "娱乐",
+        "default": false,
+        "invisible": true
+      },
+      "qzone": {
+        "type": "bool",
+        "description": "空间说说",
+        "default": false,
+        "invisible": true
+      }
+    }
+  }
+}

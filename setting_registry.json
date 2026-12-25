@@ -1,0 +1,2717 @@
+{
+  "basic.enabled": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/brain.py:enabled",
+      "panel/controller.py:_modules"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "basic.groups": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "list",
+    "readers": [
+      "core/brain.py:group_allowed"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "basic.private_enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/brain.py:private_allowed"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "basic.owner_qq": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/brain.py:owner"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "basic.bot_names": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "list",
+    "readers": [
+      "core/brain.py:bot_names"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "basic.pronoun": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/brain.py:bot_names"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "basic.model_judge": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/brain.py:bot_names"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "basic.name_judge": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/brain.py:name_called"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "basic.restore_judge": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:on_message"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "basic.relearn_judge": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:on_message"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "basic.tz_offset": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/brain.py:tz_hours"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "basic.keep_days": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "int",
+    "readers": [
+      "core/chat/background.py:bg_tick",
+      "core/chat/summaries.py:_restore_backlog"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "context.personality": {
+    "apply": "next",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.serious_mode": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.follow_persona": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.inject_transcript": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "session",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "context.transcript_lines": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.digest_count": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.budget_tokens": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.thinking": {
+    "apply": "next",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "core/chat_meter.py:bind"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.search_level": {
+    "apply": "next",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "prefix"
+  },
+  "context.search_cache": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.read_forward": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/messages.py:_read_forward"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "context.forward_lines": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/messages.py:_read_forward"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "context.private_merge_wait": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "float",
+    "readers": [
+      "core/brain.py:migrate_defaults",
+      "core/chat/turns.py:_merge_wait",
+      "core/chat/turns.py:private_merge_base"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "context.group_merge_wait": {
+    "apply": "next",
+    "tier": "more",
+    "type": "float",
+    "readers": [
+      "core/chat/turns.py:_group_wait"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.stay_seconds": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/incoming.py:_handle_group"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "context.one_at_a_time": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/chat/turns.py:_queue_turn"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "context.drop_repeat": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/chat/response.py:_drop_said"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "context.split_lines": {
+    "apply": "next",
+    "tier": "common",
+    "type": "bool",
+    "readers": [
+      "core/brain.py:split_lines"
+    ],
+    "context": "turn",
+    "note": "正式回复带群号和发送人。主动消息目前按单次后台任务取值，不按收件人覆盖。",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "context.quote_reply": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/response.py:_quote_target"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "context.split_max": {
+    "apply": "next",
+    "tier": "more",
+    "type": "int",
+    "readers": [
+      "core/brain.py:split_lines"
+    ],
+    "context": "turn",
+    "note": "正式回复带群号和发送人。主动消息目前按单次后台任务取值，不按收件人覆盖。",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "context.strip_period": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/response.py:_tidy"
+    ],
+    "context": "turn",
+    "note": "正式回复带群号和发送人。主动消息目前按单次后台任务取值，不按收件人覆盖。",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "context.strip_emoji": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/response.py:_decorate"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "context.group_rules": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "text",
+    "readers": [
+      "core/brain.py:group_rules"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "context.reply_length": {
+    "apply": "next",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "core/chat/prompt.py:talk_habits"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.unasked_advice": {
+    "apply": "next",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/chat/prompt.py:talk_habits"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.ask_back": {
+    "apply": "next",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/chat/prompt.py:talk_habits"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.vary_hint": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "context.spice_rate": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/prompt.py:pick_spice"
+    ],
+    "context": "global",
+    "preset_candidate": true,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "context.recall_cancel": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "air.enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/air.py:from_dict",
+      "core/chat/prompt.py:stable_rules",
+      "core/chat/reports.py:cmd_status"
+    ],
+    "context": "partial",
+    "note": "群聊先按群号和发送者读取 air 整组，再由 AirConfig.from_dict 解析。状态查询等其他入口仍为全局读取。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "air.called_only": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/chat/schedule.py:_life_share",
+      "core/chat/outreach.py:_send_proactive",
+      "panel/life.py:life_center"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "air.talkativeness": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/air.py:from_dict"
+    ],
+    "context": "turn",
+    "note": "在新一轮开始时统一取值，整组读取也使用本轮快照。",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "air.cooldown": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/air.py:from_dict"
+    ],
+    "context": "turn",
+    "note": "在新一轮开始时统一取值，整组读取也使用本轮快照。",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "air.max_per_hour": {
+    "apply": "next",
+    "tier": "more",
+    "type": "int",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/air.py:from_dict",
+      "core/chat/reports.py:cmd_status"
+    ],
+    "context": "turn",
+    "note": "群聊先按群号和发送者读取 air 整组，再由 AirConfig.from_dict 解析。状态查询等其他入口仍为全局读取。",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "air.followup_window": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/air.py:from_dict"
+    ],
+    "context": "turn",
+    "note": "在新一轮开始时统一取值，整组读取也使用本轮快照。",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "air.keywords": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "list",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/air.py:from_dict"
+    ],
+    "context": "session",
+    "note": "群聊先按群号和发送者读取 air 整组，再由 AirConfig.from_dict 解析。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "air.owner_bonus": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/air.py:from_dict"
+    ],
+    "context": "turn",
+    "note": "群聊先按群号和发送者读取 air 整组，再由 AirConfig.from_dict 解析。",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "air.cold_hours": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_handle_group",
+      "core/air.py:from_dict"
+    ],
+    "context": "session",
+    "note": "群聊先按群号和发送者读取 air 整组，再由 AirConfig.from_dict 解析。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "air.debounce_sec": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/turns.py:_group_wait"
+    ],
+    "context": "session",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "air.allow_pass": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/chat/prompt.py:stable_rules",
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "partial",
+    "note": "组装动作说明时使用全局读取，同一字段在其他部分入口已传入群号和发送者。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "air.repeat_prob": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_handle_group"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "air.repeat_breakers": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "list",
+    "readers": [
+      "core/chat/incoming.py:_handle_group"
+    ],
+    "context": "session",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "air.react_enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/incoming.py:_maybe_react",
+      "core/chat/prompt.py:stable_rules",
+      "core/chat/response.py:after_llm",
+      "core/chat/response.py:_wordless"
+    ],
+    "context": "partial",
+    "note": "组装动作说明时使用全局读取，同一字段在其他部分入口已传入群号和发送者。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "air.react_prob": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_maybe_react"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "air.reactions": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "text",
+    "readers": [
+      "core/brain.py:reactions"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "air.question_wait": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_wait_for_unanswered"
+    ],
+    "context": "global",
+    "preset_candidate": true,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "air.question_prob": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_wait_for_unanswered"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "air.quiet_hours": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "core/chat/background.py:desired_status",
+      "core/chat/incoming.py:_quiet_multiplier",
+      "core/chat/outreach.py:_reach_gate_info",
+      "core/chat/schedule.py:_life_share",
+      "panel/life.py:_contacts"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/background.py:bg_tick",
+      "core/chat/dreams.py:dream_on",
+      "core/chat/dreams.py:cmd_dream",
+      "core/chat/prompt.py:inject",
+      "core/chat/summaries.py:_count_message"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.private_in_group": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "bool",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.elsewhere_hours": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "float",
+    "readers": [
+      "core/chat/recall.py:_talks_elsewhere"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.batch": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/summaries.py:_count_message"
+    ],
+    "context": "global",
+    "note": "根据会话类型动态选择群聊或私聊的整理阈值。",
+    "preset_candidate": true,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.private_batch": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/summaries.py:_count_message"
+    ],
+    "context": "global",
+    "note": "根据会话类型动态选择群聊或私聊的整理阈值。",
+    "preset_candidate": true,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.idle_minutes": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/background.py:bg_tick"
+    ],
+    "context": "global",
+    "preset_candidate": true,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.min_interval_min": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/summaries.py:_try_summarize"
+    ],
+    "context": "global",
+    "preset_candidate": true,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.provider_id": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/chat/dreams.py:_dream_provider_id",
+      "core/chat/reports.py:model_diagnostics",
+      "core/chat/reports.py:diagnostics",
+      "core/chat/summaries.py:_try_summarize",
+      "core/chat/summaries.py:summarize"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.card_limit": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "memory.group_limit": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "memory.style_limit": {
+    "apply": "next",
+    "tier": "more",
+    "type": "int",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "memory.ttl_days": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/dreams.py:_dream_one",
+      "core/chat/summaries.py:summarize"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.max_per_person": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/summaries.py:summarize"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.max_group": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/summaries.py:summarize"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "memory.search_tool": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "lifecycle.py:_start_chat",
+      "main.py:search_memory"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "dream.enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/dreams.py:dream_on"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "dream.hour": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/dreams.py:dream_tick",
+      "core/chat/dreams.py:cmd_dream"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "dream.provider_id": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "core/chat/dreams.py:_dream_provider_id",
+      "core/chat/reports.py:model_diagnostics",
+      "core/chat/reports.py:diagnostics"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "dream.max_subjects": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/dreams.py:dream_run"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "dream.min_items": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/dreams.py:_dream_pick"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "dream.max_ops": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/dreams.py:_dream_one"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "embed.enabled": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/chat/reports.py:diagnostics",
+      "core/embed.py:provider",
+      "core/embed.py:status"
+    ],
+    "context": "global",
+    "note": "向量模块通过 Brain 初始化时传入的回调读取 embed 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "embed.provider": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "core/chat/reports.py:diagnostics",
+      "core/embed.py:provider",
+      "core/embed.py:status"
+    ],
+    "context": "global",
+    "note": "向量模块通过 Brain 初始化时传入的回调读取 embed 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "embed.auto": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/chat/recall.py:embed_threshold"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "embed.threshold": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/brain.py:migrate_defaults",
+      "core/chat/recall.py:embed_threshold"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "embed.self_threshold": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/recall.py:_asks_self",
+      "core/chat/reports.py:cmd_vec"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.enabled": {
+    "apply": "live",
+    "tier": "common",
+    "type": "bool",
+    "readers": [
+      "core/chat/schedule.py:life_on"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.world": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "list",
+    "readers": [
+      "core/chat/schedule.py:_sync_world"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.share": {
+    "apply": "live",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/schedule.py:_life_share",
+      "panel/life.py:life_center"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.thread_limit": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.provider_id": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "core/chat/reports.py:model_diagnostics",
+      "core/chat/reports.py:diagnostics",
+      "core/chat/schedule.py:_generate_day"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.state_effects": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.state_sim": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.sleep_mode": {
+    "apply": "next",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.sleep_delay": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.sleep_exempt": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "list",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "life.sleep_admin_exempt": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.enabled": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "bool",
+    "readers": [
+      "core/chat/outreach.py:reach_on"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.idle_days": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/reach.py:plan",
+      "core/chat/outreach.py:_reach_status"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.min_gap_hours": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/reach.py:plan",
+      "core/chat/outreach.py:_reach_status"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.share": {
+    "apply": "live",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/reach.py:plan"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.daily_max": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "int",
+    "readers": [
+      "core/reach.py:plan",
+      "core/chat/outreach.py:_reach_status"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.greet_morning_prob": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "float",
+    "readers": [
+      "core/reach.py:plan"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.greet_noon_prob": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "float",
+    "readers": [
+      "core/reach.py:plan"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.greet_night_prob": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "float",
+    "readers": [
+      "core/reach.py:plan"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.greet_gap_hours": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/reach.py:plan",
+      "core/chat/outreach.py:_reach_status"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.queue": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:enabled"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.level": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reach.group": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.mode": {
+    "apply": "next",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/behavior.py:enabled",
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.provider_id": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/route/dispatch.py:_task_default",
+      "core/behavior.py:diagnostic_tasks",
+      "core/chat/reports.py:diagnostics"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.thinking": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.context_tokens": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.timeout": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.daily_calls": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:task_over"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.daily_cost": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/behavior.py:task_over"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "decision.merge_window": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.share_cap": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.topic_repeat": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.bots": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "list",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "decision.log_days": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:purge"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "topics.enabled": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:enabled"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "topics.follow_up": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "topics.max_asks": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "topics.expire_days": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "topics.inject_max": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "topics.sensitive_strict": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "growth.enabled": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:enabled"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "growth.review": {
+    "apply": "next",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "growth.min_evidence": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "growth.summary_chars": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "growth.decay_days": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reflect.enabled": {
+    "apply": "next",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/behavior.py:enabled"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reflect.provider_id": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/route/dispatch.py:_task_default",
+      "core/behavior.py:diagnostic_tasks",
+      "core/chat/reports.py:diagnostics"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reflect.thinking": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reflect.every": {
+    "apply": "next",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reflect.min_messages": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:setting"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "reflect.daily_calls": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/behavior.py:task_over"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/stickers.py:enabled"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "sticker.vision_provider_id": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "core/stickers.py:vision_id"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.use_chat_model": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/stickers.py:can_see"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.understand": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "core/stickers.py:_wants",
+      "core/stickers.py:backfill"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.steal": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "bool",
+    "readers": [
+      "core/stickers.py:_wants"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.steal_min_seen": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/stickers.py:_wants"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.auto_approve": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/stickers.py:_process_locked"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.gap": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/response.py:after_llm"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "sticker.auto_rate": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/response.py:after_llm"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "indirect"
+  },
+  "sticker.max_count": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/stickers.py:_process_locked"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.max_kb": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/stickers.py:download"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.recognize_per_hour": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/stickers.py:_can_recognize"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "indirect"
+  },
+  "sticker.categories": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "list",
+    "readers": [
+      "core/stickers.py:categories"
+    ],
+    "context": "global",
+    "note": "表情库通过 Brain 初始化时传入的回调读取 sticker 分组。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "voice.self_decide": {
+    "apply": "next",
+    "tier": "common",
+    "type": "bool",
+    "readers": [
+      "core/chat/prompt.py:stable_rules",
+      "core/chat/response.py:after_llm"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "prefix"
+  },
+  "voice.max_len": {
+    "apply": "next",
+    "tier": "more",
+    "type": "int",
+    "readers": [
+      "core/chat/response.py:after_llm"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "voice.gap": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/response.py:after_llm"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "poke.enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/incoming.py:_handle_poke",
+      "core/chat/prompt.py:stable_rules",
+      "core/chat/response.py:after_llm"
+    ],
+    "context": "partial",
+    "note": "组装动作说明时使用全局读取，同一字段在其他部分入口已传入群号和发送者。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "poke.reply_prob": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_handle_poke"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "poke.back_prob": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/chat/incoming.py:_handle_poke"
+    ],
+    "context": "turn",
+    "preset_candidate": true,
+    "override_candidate": true,
+    "cache": "none"
+  },
+  "status.enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/background.py:_update_status",
+      "core/chat/prompt.py:inject"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "status.max_per_day": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "core/chat/background.py:_update_status"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "status.statuses": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "text",
+    "readers": [
+      "core/chat/background.py:_update_status"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "status.roast_words": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "list",
+    "readers": [
+      "core/chat/incoming.py:_roast_words"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "status.signature": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "core/chat/background.py:_update_signature"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "status.signature_time": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "core/chat/background.py:_update_signature"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "bill.price_in_miss": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/brain.py:cost",
+      "core/brain.py:has_price",
+      "panel/analytics.py:_budget"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "bill.price_in_hit": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/brain.py:cost",
+      "core/brain.py:has_price",
+      "panel/analytics.py:_budget"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "bill.price_out": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/brain.py:cost",
+      "core/brain.py:has_price",
+      "panel/analytics.py:_budget"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "bill.daily_token_budget": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "int",
+    "readers": [
+      "core/brain.py:over_budget",
+      "panel/analytics.py:_budget"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "bill.daily_cost_budget": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "float",
+    "readers": [
+      "core/brain.py:over_budget",
+      "panel/analytics.py:_budget"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "bill.memory_daily_cost": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/behavior.py:task_over"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "bill.reflect_daily_cost": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/behavior.py:task_over"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "bill.reach_daily_cost": {
+    "apply": "next",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "core/behavior.py:task_over"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "route.group": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "modules/route/main.py:picked"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "route.private": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "modules/route/main.py:picked",
+      "modules/route/main.py:wanted"
+    ],
+    "context": "global",
+    "note": "管理员私聊没有指定模型时，回退到普通私聊模型。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "route.admin_private": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "modules/route/main.py:picked"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "route.enabled": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "modules/route/main.py:wanted",
+      "modules/route/main.py:cmd_show",
+      "panel/controller.py:_modules"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "route.private_default": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "string",
+    "readers": [
+      "modules/route/main.py:_defaults",
+      "settings.py:_restore_route"
+    ],
+    "context": "global",
+    "note": "按名单类型映射默认权限，独立于模型选择。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "route.private_deny_reply": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/route/main.py:gate"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "route.group_default": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "modules/route/main.py:_defaults",
+      "settings.py:_restore_route"
+    ],
+    "context": "global",
+    "note": "按名单类型映射默认权限，独立于模型选择。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "cache.enabled": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "lifecycle.py:_start_chat",
+      "modules/cache/main.py:adjust",
+      "modules/cache/main.py:on_llm_request",
+      "modules/cache/main.py:on_llm_response",
+      "modules/cache/main.py:record_auxiliary",
+      "modules/cache/main.py:snapshot",
+      "panel/controller.py:_modules",
+      "settings.py:sort_prompt",
+      "core/chat/prompt.py:stable_rules",
+      "modules/cache/main.py:report"
+    ],
+    "context": "global",
+    "preset_candidate": true,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "cache.sort_prompt": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "settings.py:sort_prompt",
+      "core/chat/prompt.py:stable_rules",
+      "lifecycle.py:_start_chat",
+      "modules/cache/main.py:report"
+    ],
+    "context": "global",
+    "note": "启动时确定排序，单独使用聊天核心时由 stable_rules 读取缓存组。",
+    "preset_candidate": true,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "cache.system_ttl": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/cache/main.py:settings"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "cache.history": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "modules/cache/main.py:settings"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "cache.history_ttl": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/cache/main.py:settings"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "provider"
+  },
+  "paint.api.api_key": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "modules/paint/jobs.py:check",
+      "modules/paint/generation.py:paint",
+      "settings.py:_section"
+    ],
+    "context": "global",
+    "note": "迁移旧配置时，将画图地址和密钥作为一对处理。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.api.model": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "modules/paint/generation.py:paint",
+      "modules/paint/main.py:cmd_test"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.api.size": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "modules/paint/generation.py:paint"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.api.watermark": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "modules/paint/generation.py:paint"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.api.base_url": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "modules/paint/generation.py:paint",
+      "settings.py:_section"
+    ],
+    "context": "global",
+    "note": "迁移旧配置时，将画图地址和密钥作为一对处理。",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.api.protocol": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/paint/studio.py:engine"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.limit.per_user": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "int",
+    "readers": [
+      "modules/paint/jobs.py:quota_left",
+      "modules/paint/jobs.py:check"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.limit.per_day": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "int",
+    "readers": [
+      "modules/paint/jobs.py:quota_left"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.self.look": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "text",
+    "readers": [
+      "modules/paint/generation.py:paint"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.self.style": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/paint/generation.py:paint"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.basic.tool_enabled": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "bool",
+    "readers": [
+      "modules/paint/main.py:initialize",
+      "modules/paint/main.py:draw_picture"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "prefix"
+  },
+  "paint.basic.ack": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "modules/paint/main.py:cmd_draw",
+      "modules/paint/main.py:cmd_edit"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.basic.file_fallback": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "bool",
+    "readers": [
+      "modules/paint/delivery.py:send_as_file"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.openai.base_url": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/paint/provider.py:credentials"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "paint.openai.api_key": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/paint/provider.py:credentials"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.basic.enabled": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "modules/fun/main.py:_enabled",
+      "panel/controller.py:_modules"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.basic.groups": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "list",
+    "readers": [
+      "modules/fun/main.py:_allowed"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.basic.owner_qq": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/fun/main.py:_is_admin"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.basic.keep_days": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "modules/fun/main.py:_bg_tick"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.rank.daily_report": {
+    "apply": "reload",
+    "tier": "common",
+    "type": "bool",
+    "readers": [
+      "modules/fun/main.py:_report_allowed",
+      "modules/fun/main.py:_bg_tick"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.rank.report_time": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "modules/fun/main.py:_bg_tick"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.rank.min_messages": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "modules/fun/main.py:_bg_tick"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.rank.roast": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "modules/fun/main.py:_rank_text"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.gacha.pool": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "text",
+    "readers": [
+      "modules/fun/main.py:cmd_gacha",
+      "modules/fun/main.py:cmd_gacha_board"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "fun.gacha.pity": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "int",
+    "readers": [
+      "modules/fun/main.py:cmd_gacha"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "qzone.owner_qq": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/qzone/main.py:_is_admin"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "qzone.visible": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "string",
+    "readers": [
+      "modules/qzone/main.py:_right",
+      "modules/qzone/main.py:cmd_post",
+      "modules/qzone/main.py:cmd_status"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "qzone.auto_post": {
+    "apply": "reload",
+    "tier": "more",
+    "type": "bool",
+    "readers": [
+      "modules/qzone/main.py:bg_tick",
+      "modules/qzone/main.py:cmd_status"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "qzone.auto_window": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/qzone/main.py:plan_today"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "qzone.auto_prob": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "float",
+    "readers": [
+      "modules/qzone/main.py:plan_today"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "qzone.groups": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "list",
+    "readers": [
+      "modules/qzone/main.py:_writing_inputs"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  },
+  "qzone.provider_id": {
+    "apply": "reload",
+    "tier": "advanced",
+    "type": "string",
+    "readers": [
+      "modules/qzone/main.py:_llm"
+    ],
+    "context": "global",
+    "preset_candidate": false,
+    "override_candidate": false,
+    "cache": "none"
+  }
+}

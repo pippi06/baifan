@@ -1,0 +1,134 @@
+{
+  "cards": [
+    {
+      "id": "talk", "gate": "air.called_only", "tier": "common", "group": "group", "keys": ["air.called_only", "air.talkativeness", "air.cooldown", "air.followup_window", "air.question_prob", "context.stay_seconds"],
+      "see": ["air.max_per_hour"],
+      "name": ["⟨她⟩插话多不多", "群聊接话频率"],
+      "hint": "群里没人叫⟨她⟩时，⟨她⟩自己开口有多勤。插得越多，花的钱也越多。不管哪一档，叫到⟨她⟩都会回。",
+      "words": "太吵了 话太多 话太密 少插话 别插嘴 多说点 太安静 不说话 闷 活跃 插话 接话 水群 冒泡 安静点 只回艾特 叫她才回 吵 嫌吵",
+      "levels": [
+        {"id": "called", "name": "叫⟨她⟩才回", "note": "不 @、不叫名字就不出声", "values": {"air.called_only": true}},
+        {"id": "least", "name": "很少", "note": "几乎不自己开口", "preset": "cost-min", "values": {"air.called_only": false, "air.talkativeness": 0.05, "air.cooldown": 180, "air.followup_window": 0, "air.question_prob": 0, "context.stay_seconds": 0}},
+        {"id": "less", "name": "少", "note": "偶尔插一句", "preset": "cost-low", "values": {"air.called_only": false, "air.talkativeness": 0.4, "air.cooldown": 80, "air.followup_window": 45, "air.question_prob": 0.15, "context.stay_seconds": 40}},
+        {"id": "normal", "name": "适中", "note": "装好时就是这一档", "preset": "cost-mid", "values": {"air.called_only": false, "air.talkativeness": 1, "air.cooldown": 25, "air.followup_window": 120, "air.question_prob": 0.5, "context.stay_seconds": 120}},
+        {"id": "more", "name": "多", "note": "比较爱聊", "preset": "cost-high", "values": {"air.called_only": false, "air.talkativeness": 1.35, "air.cooldown": 18, "air.followup_window": 150, "air.question_prob": 0.65, "context.stay_seconds": 180}},
+        {"id": "most", "name": "很多", "note": "话最多，也最费钱", "preset": "cost-max", "values": {"air.called_only": false, "air.talkativeness": 1.8, "air.cooldown": 12, "air.followup_window": 210, "air.question_prob": 0.8, "context.stay_seconds": 240}}
+      ]
+    },
+    {
+      "id": "fuss", "tier": "common", "group": "interaction", "keys": ["sticker.auto_rate", "air.react_prob", "air.repeat_prob"],
+      "name": ["发表情、跟着起哄多不多", "表情包与跟读频率"],
+      "hint": "三件小事一起调：回复后面配表情包、给好笑的消息贴小表情、群里刷同一句时跟一句。",
+      "words": "表情包太多 少发表情 多发表情 别发表情包 不发表情包 斗图 贴表情 小表情 复读 跟读 起哄 凑热闹 学舌",
+      "levels": [
+        {"id": "none", "name": "都不做", "note": "明说要表情时还是会发", "preset": "style-quiet", "values": {"sticker.auto_rate": 0, "air.react_prob": 0, "air.repeat_prob": 0}},
+        {"id": "least", "name": "很少", "note": "二十次里一次", "preset": "style-cool", "values": {"sticker.auto_rate": 0.05, "air.react_prob": 0.02, "air.repeat_prob": 0.02}},
+        {"id": "less", "name": "少", "note": "五次里配一次表情包", "preset": "style-warm", "values": {"sticker.auto_rate": 0.2, "air.react_prob": 0.08, "air.repeat_prob": 0.06}},
+        {"id": "normal", "name": "适中", "note": "装好时就是这一档", "values": {"sticker.auto_rate": 0.3, "air.react_prob": 0.1, "air.repeat_prob": 0.5}},
+        {"id": "more", "name": "多", "note": "一半的回复会配表情包", "preset": "style-bright", "values": {"sticker.auto_rate": 0.52, "air.react_prob": 0.25, "air.repeat_prob": 0.55}}
+      ]
+    },
+    {
+      "id": "reach", "gate": "reach.queue", "tier": "common", "group": "reach", "keys": ["reach.queue", "reach.level"], "see": ["reach.daily_max"],
+      "name": ["⟨她⟩多主动找人", "主动联系档位"],
+      "hint": "⟨她⟩自己私聊你有多勤。只找名单里放行过的人，对方两次没回就停。",
+      "words": "主动找我 太黏人 别老找我 不主动找我 主动私聊 主动联系 找我聊天 冷落 高冷 黏人 慢热",
+      "levels": [
+        {"id": "old", "name": "默认", "note": "只看问候机会和间隔，不挑时机", "preset": "cost-min", "values": {"reach.queue": false}},
+        {"id": "cold", "name": "高冷", "note": "三天最多一次", "values": {"reach.queue": true, "reach.level": "高冷"}},
+        {"id": "slow", "name": "慢热", "note": "一天最多 1 次", "preset": "cost-low", "values": {"reach.queue": true, "reach.level": "慢热"}},
+        {"id": "natural", "name": "自然", "cap": 2, "note": "一天最多 2 次", "preset": "cost-mid", "values": {"reach.queue": true, "reach.level": "自然"}},
+        {"id": "active", "name": "主动", "cap": 4, "note": "一天最多 4 次", "preset": "cost-high", "values": {"reach.queue": true, "reach.level": "主动"}},
+        {"id": "clingy", "name": "黏人", "cap": 8, "note": "一天最多 8 次", "preset": "cost-max", "values": {"reach.queue": true, "reach.level": "黏人"}}
+      ]
+    },
+    {
+      "id": "context", "gate": "context.transcript_lines", "tier": "common", "group": "conversation", "keys": ["context.transcript_lines", "context.digest_count", "context.budget_tokens"],
+      "name": ["每次回复带多少前文", "上下文用量"],
+      "hint": "带得越多，越接得上前面的话，每条回复也越贵。",
+      "words": "接不上话 上下文 忘了刚说的 没看前面 记性 省钱 太贵 token 带多少记录 前文",
+      "levels": [
+        {"id": "count", "name": "按条数", "note": "装好时就是这一档，不限总长度", "values": {"context.transcript_lines": 15, "context.digest_count": 2, "context.budget_tokens": 0}},
+        {"id": "least", "name": "最省", "note": "只看得到刚说的几句", "preset": "cost-min", "values": {"context.transcript_lines": 3, "context.digest_count": 0, "context.budget_tokens": 1000}},
+        {"id": "less", "name": "少", "note": "够接眼前的话", "preset": "cost-low", "values": {"context.transcript_lines": 8, "context.digest_count": 1, "context.budget_tokens": 3000}},
+        {"id": "normal", "name": "适中", "note": "平常够用", "preset": "cost-mid", "values": {"context.transcript_lines": 15, "context.digest_count": 2, "context.budget_tokens": 5000}},
+        {"id": "more", "name": "多", "note": "长话题也跟得上", "preset": "cost-high", "values": {"context.transcript_lines": 24, "context.digest_count": 3, "context.budget_tokens": 10000}},
+        {"id": "most", "name": "最多", "note": "最费钱", "preset": "cost-max", "values": {"context.transcript_lines": 36, "context.digest_count": 4, "context.budget_tokens": 30000}}
+      ]
+    },
+    {
+      "id": "memo", "gate": "memory.batch", "tier": "more", "group": "memory", "keys": ["memory.batch", "memory.private_batch", "memory.min_interval_min"],
+      "name": ["多久整理一次记忆", "记忆整理频率"],
+      "hint": "⟨她⟩隔一阵把聊过的事记成记忆。整理得勤，新事记得快，花的钱也多。",
+      "words": "记得慢 整理记忆 记忆太贵 多久记一次 整理频率 刚说就忘",
+      "levels": [
+        {"id": "least", "name": "很少", "note": "最省，新事记得最慢", "preset": "cost-min", "values": {"memory.batch": 180, "memory.private_batch": 80, "memory.min_interval_min": 75}},
+        {"id": "less", "name": "少", "note": "省一点", "preset": "cost-low", "values": {"memory.batch": 100, "memory.private_batch": 45, "memory.min_interval_min": 40}},
+        {"id": "normal", "name": "适中", "note": "装好时就是这一档", "preset": "cost-mid", "values": {"memory.batch": 60, "memory.private_batch": 24, "memory.min_interval_min": 20}},
+        {"id": "more", "name": "勤", "note": "新事记得快", "preset": "cost-high", "values": {"memory.batch": 45, "memory.private_batch": 20, "memory.min_interval_min": 15}},
+        {"id": "most", "name": "很勤", "note": "记得最快，也最费钱", "preset": "cost-max", "values": {"memory.batch": 32, "memory.private_batch": 16, "memory.min_interval_min": 10}}
+      ]
+    },
+    {
+      "id": "poke", "gate": "poke.reply_prob", "tier": "more", "group": "interaction", "keys": ["poke.reply_prob", "poke.back_prob"],
+      "name": ["被戳一戳时理不理", "戳一戳回应"],
+      "hint": "回一句话要花一次模型的钱，戳回去不花钱。",
+      "words": "戳一戳 戳她 拍一拍 别戳我 戳了没反应",
+      "levels": [
+        {"id": "none", "name": "不理", "note": "当没看见", "preset": "style-quiet", "values": {"poke.reply_prob": 0, "poke.back_prob": 0}},
+        {"id": "back", "name": "只戳回去", "note": "不说话，不花钱", "preset": "cost-min", "values": {"poke.reply_prob": 0, "poke.back_prob": 0.3}},
+        {"id": "less", "name": "偶尔回话", "note": "五次里回一次", "preset": "cost-low", "values": {"poke.reply_prob": 0.2, "poke.back_prob": 0.3}},
+        {"id": "normal", "name": "适中", "note": "装好时就是这一档", "preset": "cost-mid", "values": {"poke.reply_prob": 0.6, "poke.back_prob": 0.3}},
+        {"id": "more", "name": "常回话", "note": "四次里回三次", "preset": "cost-high", "values": {"poke.reply_prob": 0.75, "poke.back_prob": 0.3}},
+        {"id": "most", "name": "几乎都回", "note": "十次里回九次", "preset": "cost-max", "values": {"poke.reply_prob": 0.9, "poke.back_prob": 0.3}}
+      ]
+    }
+  ],
+  "needs": [
+    {"key": "air.enabled", "in": [true], "keys": ["air.called_only", "air.talkativeness", "air.cooldown", "air.followup_window", "air.keywords", "air.owner_bonus", "air.cold_hours", "air.repeat_prob", "air.repeat_breakers", "air.question_wait", "air.question_prob"]},
+    {"key": "air.called_only", "in": [false], "keys": ["air.keywords", "air.owner_bonus", "air.cold_hours", "air.repeat_breakers", "air.question_wait", "air.max_per_hour"]},
+    {"key": "air.react_enabled", "in": [true], "keys": ["air.react_prob", "air.reactions"]},
+    {"key": "basic.owner_qq", "filled": true, "keys": ["air.owner_bonus"]},
+    {"key": "basic.private_enabled", "in": [true], "keys": ["context.private_merge_wait", "memory.private_batch", "memory.private_in_group", "reach.enabled"]},
+    {"key": "context.inject_transcript", "in": [true], "keys": ["context.transcript_lines"]},
+    {"key": "context.read_forward", "in": [true], "keys": ["context.forward_lines"]},
+    {"key": "context.split_lines", "in": [true], "keys": ["context.split_max"]},
+    {"key": "memory.enabled", "in": [true], "keys": ["memory.private_in_group", "memory.elsewhere_hours", "memory.batch", "memory.private_batch", "memory.idle_minutes", "memory.min_interval_min", "memory.provider_id", "memory.card_limit", "memory.group_limit", "memory.ttl_days", "memory.max_per_person", "memory.max_group", "dream.enabled", "topics.enabled", "bill.memory_daily_cost"]},
+    {"key": "dream.enabled", "in": [true], "keys": ["dream.hour", "dream.provider_id", "dream.max_subjects", "dream.min_items", "dream.max_ops"]},
+    {"key": "embed.enabled", "in": [true], "keys": ["embed.provider", "embed.auto", "embed.threshold", "embed.self_threshold"]},
+    {"key": "embed.auto", "in": [false], "keys": ["embed.threshold"]},
+    {"key": "life.enabled", "in": [true], "keys": ["life.world", "life.share", "life.thread_limit", "life.provider_id", "life.state_effects", "life.sleep_mode", "reach.share"]},
+    {"key": "life.state_effects", "in": [true], "keys": ["life.state_sim"]},
+    {"key": "life.sleep_mode", "in": ["晚点再回"], "keys": ["life.sleep_delay"]},
+    {"key": "life.sleep_mode", "not": ["只停主动联系"], "keys": ["life.sleep_exempt", "life.sleep_admin_exempt"]},
+    {"key": "reach.enabled", "in": [true], "keys": ["reach.idle_days", "reach.min_gap_hours", "reach.share", "reach.daily_max", "reach.greet_morning_prob", "reach.greet_noon_prob", "reach.greet_night_prob", "reach.greet_gap_hours", "reach.queue", "bill.reach_daily_cost"]},
+    {"key": "reach.queue", "in": [true], "keys": ["reach.level", "reach.group"]},
+    {"key": "decision.mode", "not": ["关闭"], "keys": ["decision.merge_window", "decision.share_cap", "decision.topic_repeat", "decision.bots", "decision.log_days"]},
+    {"key": "decision.mode", "not": ["关闭", "规则判断"], "keys": ["decision.provider_id", "decision.thinking", "decision.context_tokens", "decision.timeout", "decision.daily_calls", "decision.daily_cost"]},
+    {"key": "topics.enabled", "in": [true], "keys": ["topics.follow_up", "topics.max_asks", "topics.expire_days", "topics.inject_max", "topics.sensitive_strict"]},
+    {"key": "growth.enabled", "in": [true], "keys": ["growth.review", "growth.min_evidence", "growth.summary_chars", "growth.decay_days"]},
+    {"key": "reflect.enabled", "in": [true], "keys": ["reflect.every", "reflect.provider_id", "reflect.thinking", "reflect.min_messages", "reflect.daily_calls", "bill.reflect_daily_cost"]},
+    {"key": "sticker.enabled", "in": [true], "keys": ["sticker.vision_provider_id", "sticker.use_chat_model", "sticker.understand", "sticker.steal", "sticker.gap", "sticker.auto_rate", "sticker.max_kb", "sticker.categories"]},
+    {"key": "sticker.vision_provider_id", "filled": false, "keys": ["sticker.use_chat_model"]},
+    {"key": "sticker.steal", "in": [true], "keys": ["sticker.steal_min_seen", "sticker.auto_approve"]},
+    {"key": "voice.self_decide", "in": [true], "keys": ["voice.gap"]},
+    {"key": "poke.enabled", "in": [true], "keys": ["poke.reply_prob", "poke.back_prob"]},
+    {"key": "status.enabled", "in": [true], "keys": ["status.max_per_day", "status.statuses", "status.roast_words"]},
+    {"key": "status.signature", "in": [true], "keys": ["status.signature_time"]},
+    {"key": "route.enabled", "in": [true], "keys": ["route.group", "route.private", "route.admin_private"]},
+    {"key": "cache.enabled", "in": [true], "keys": ["cache.system_ttl", "cache.history"]},
+    {"key": "cache.history", "in": [true], "keys": ["cache.history_ttl"]},
+    {"key": "fun.basic.enabled", "in": [true], "keys": ["fun.basic.groups", "fun.basic.owner_qq", "fun.basic.keep_days", "fun.rank.daily_report", "fun.rank.roast", "fun.gacha.pool", "fun.gacha.pity"]},
+    {"key": "fun.rank.daily_report", "in": [true], "keys": ["fun.rank.report_time", "fun.rank.min_messages"]},
+    {"key": "qzone.auto_post", "in": [true], "keys": ["qzone.auto_window", "qzone.auto_prob"]}
+  ],
+  "lacks": {
+    "paint_key": {"text": "画图的地址、模型和密钥还没填全，⟨她⟩现在画不了图。", "go": "去填", "desk": "paint.api.api_key", "keys": ["paint.basic.tool_enabled", "paint.basic.ack", "paint.basic.file_fallback", "paint.limit.per_user", "paint.limit.per_day", "paint.self.look", "paint.self.style", "paint.api.size", "paint.api.watermark"]},
+    "embed": {"text": "AstrBot 里还没有向量模型，这项现在不起作用。去 AstrBot 的「模型提供商」加一个「嵌入」类型的就行。", "keys": ["embed.enabled", "embed.provider", "embed.auto", "embed.threshold", "embed.self_threshold"]},
+    "tts": {"text": "还没有语音服务，⟨她⟩发不出语音。可以去「语音实验室」打开，或在 AstrBot 的「模型提供商」里加一个「文字转语音」。", "go": "去语音实验室", "nav": "voicelab", "keys": ["voice.self_decide", "voice.max_len", "voice.gap"]},
+    "price": {"text": "还没填模型单价，花了多少钱算不出来，这个上限到不了。", "go": "去填单价", "desk": "wallet-setup", "keys": ["bill.daily_cost_budget", "decision.daily_cost", "bill.memory_daily_cost", "bill.reflect_daily_cost", "bill.reach_daily_cost"]}
+  },
+  "same": [
+    {"keys": ["basic.owner_qq", "fun.basic.owner_qq", "qzone.owner_qq"], "text": "主人的 QQ 号一共有三处（聊天、娱乐、QQ 空间），各管各的，要分别填。"}
+  ]
+}
